@@ -143,7 +143,7 @@
               </h3>
               <div class="text-xs text-sky-700 font-semibold mt-0.5" id="roster-qa-room">Meeting Room: Room 104</div>
             </div>
-            <span id="qa-count-badge" class="px-2 py-0.5 rounded text-xs bg-sky-100 text-sky-800 font-bold">7 Boys</span>
+            <span id="qa-count-badge" class="px-2 py-0.5 rounded text-xs bg-sky-100 text-sky-800 font-bold">0 Boys</span>
           </div>
           <div id="quorum-a-container" class="space-y-2 text-sm"></div>
         </div>
@@ -157,7 +157,7 @@
               </h3>
               <div class="text-xs text-indigo-700 font-semibold mt-0.5" id="roster-qb-room">Meeting Room: Room 108</div>
             </div>
-            <span id="qb-count-badge" class="px-2 py-0.5 rounded text-xs bg-indigo-100 text-indigo-800 font-bold">6 Boys</span>
+            <span id="qb-count-badge" class="px-2 py-0.5 rounded text-xs bg-indigo-100 text-indigo-800 font-bold">0 Boys</span>
           </div>
           <div id="quorum-b-container" class="space-y-2 text-sm"></div>
         </div>
@@ -297,133 +297,20 @@
     // =========================================================================
 
     // 1. Paste your direct Google Photos Album Sharing Link
-    const DIRECT_PHOTOS_ALBUM_URL = "https://photos.google.com/share/AF1QipPg38Rm08zKwOynqAX4hRX2C-2dWHpqP_vLZbPL3Nl_EFTb1_R73ytDMLq6ptbdTA?key=US05LTlMSzNOdkdUVGZzVTNENGpRQXBIdDQ0N1dB";
+    const DIRECT_PHOTOS_ALBUM_URL = "PASTE_YOUR_GOOGLE_PHOTOS_ALBUM_LINK_HERE";
 
     // 2. Paste your Google Apps Script Web App Deployment URL (ending in /exec)
-    const APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbwWAIXXQAloJXqvlh5GT4tZ0Acn9KiDzJYpUvMpmXl_FWQUY7wsRvWfeBXYm4jXIrtH/exec";
+    const APPS_SCRIPT_WEBAPP_URL = "PASTE_YOUR_APPS_SCRIPT_WEBAPP_URL_HERE";
 
     // =========================================================================
 
     let SCHEDULE_DATA = {
       quorumARoom: "Room 104",
       quorumBRoom: "Room 108",
-      youthRoster: [
-        { name: "Ethan C.", quorum: "Quorum A", calling: "President", parents: "Mark & Sarah C." },
-        { name: "Logan M.", quorum: "Quorum A", calling: "1st Counselor", parents: "Dave & Emily M." },
-        { name: "Jacob T.", quorum: "Quorum A", calling: "2nd Counselor", parents: "Brad & Lisa T." },
-        { name: "Samuel P.", quorum: "Quorum A", calling: "Secretary", parents: "Jeff & Ann P." },
-        { name: "Mason B.", quorum: "Quorum A", calling: "Member", parents: "Greg & Julie B." },
-        { name: "Lucas W.", quorum: "Quorum A", calling: "Member", parents: "Chris & Megan W." },
-        { name: "Oliver K.", quorum: "Quorum A", calling: "Member", parents: "Ryan & Jessica K." },
-        { name: "Caleb R.", quorum: "Quorum B", calling: "President", parents: "Steve & Rachel R." },
-        { name: "Liam N.", quorum: "Quorum B", calling: "1st Counselor", parents: "Ben & Laura N." },
-        { name: "Noah H.", quorum: "Quorum B", calling: "2nd Counselor", parents: "Tom & Ashley H." },
-        { name: "Isaac G.", quorum: "Quorum B", calling: "Secretary", parents: "Dan & Kelly G." },
-        { name: "Henry S.", quorum: "Quorum B", calling: "Member", parents: "Matt & Amanda S." },
-        { name: "Jack D.", quorum: "Quorum B", calling: "Member", parents: "Scott & Nicole D." }
-      ],
-      leaderRoster: [
-        { name: "Brother Smith", quorum: "Quorum A", role: "Lead Advisor", phone: "555-0201" },
-        { name: "Brother Jones", quorum: "Quorum A", role: "Assistant Advisor", phone: "555-0202" },
-        { name: "Brother Adams", quorum: "Quorum B", role: "Lead Advisor", phone: "555-0203" },
-        { name: "Brother Clark", quorum: "Quorum B", role: "Assistant Advisor", phone: "555-0204" },
-        { name: "Brother White", quorum: "Quorum B", role: "Assistant Advisor", phone: "555-0205" },
-        { name: "Brother Vance", quorum: "Floating", role: "Sub / 2-Deep Coverage", phone: "555-0206" }
-      ],
-      sundays: [
-        {
-          date: "Jan 3, 2027",
-          type: "Regular",
-          topic: "Repentance and Jesus Christ's Grace",
-          resource: "FSY Guide p. 6-9",
-          qaYouth: "Ethan C.",
-          qaLeader: "Brother Smith",
-          qbYouth: "Caleb R.",
-          qbLeader: "Brother Adams"
-        },
-        {
-          date: "Jan 10, 2027",
-          type: "Regular",
-          topic: "Covenants and Temple Ordinances",
-          resource: "FSY Guide p. 10-13",
-          qaYouth: "Logan M.",
-          qaLeader: "Brother Jones",
-          qbYouth: "Liam N.",
-          qbLeader: "Brother Clark"
-        },
-        {
-          date: "Jan 17, 2027",
-          type: "Regular",
-          topic: "Listening to the Voice of the Prophet",
-          resource: "FSY Guide p. 14-17",
-          qaYouth: "Jacob T.",
-          qaLeader: "Brother Smith",
-          qbYouth: "Noah H.",
-          qbLeader: "Brother White"
-        },
-        {
-          date: "Jan 24, 2027",
-          type: "Stake Conference",
-          topic: "Stake Conference — No Quorum Meetings",
-          resource: "Stake Center",
-          qaYouth: "—",
-          qaLeader: "—",
-          qbYouth: "—",
-          qbLeader: "—"
-        },
-        {
-          date: "Jan 31, 2027",
-          type: "5th Sunday",
-          topic: "Combined Youth Meeting with Bishopric",
-          resource: "Conducted by the Bishopric",
-          qaYouth: "—",
-          qaLeader: "Bishopric",
-          qbYouth: "—",
-          qbLeader: "Bishopric"
-        }
-      ],
-      tuesdays: [
-        {
-          date: "Jan 5, 2027",
-          title: "Family Week (No Combined Activity)",
-          category: "Family Week",
-          location: "At Home",
-          time: "—",
-          bring: "Spend quality time with family",
-          leader: "None",
-          treats: "Family Choice"
-        },
-        {
-          date: "Jan 12, 2027",
-          title: "Quorum Floor Hockey & Scavenger",
-          category: "Recreation",
-          location: "Church Cultural Hall",
-          time: "7:00 - 8:15 PM",
-          bring: "Athletic shoes, gym shorts, water bottle",
-          leader: "Brother Jones",
-          treats: "Brother Clark (Granola Bars)"
-        },
-        {
-          date: "Jan 19, 2027",
-          title: "Woodworking & Ward Service Prep",
-          category: "Service & Skills",
-          location: "Brother Adams' Workshop",
-          time: "6:30 - 8:30 PM",
-          bring: "Work gloves, closed-toe boots, eye protection",
-          leader: "Brother Adams",
-          treats: "Brother Vance (Cookies)"
-        },
-        {
-          date: "Jan 26, 2027",
-          title: "Winter Campfire Night Games",
-          category: "Outdoor",
-          location: "City Park East Pavilion",
-          time: "7:00 - 8:15 PM",
-          bring: "Warm coat, gloves, flashlight/headlamp",
-          leader: "Brother Smith",
-          treats: "Brother White (Hot Cocoa & S'mores)"
-        }
-      ],
+      youthRoster: [],
+      leaderRoster: [],
+      sundays: [],
+      tuesdays: [],
       floatingAdvisorAssignment: "Quorum A Room",
       photosUrl: ""
     };
@@ -436,26 +323,25 @@
       }
 
       renderRooms();
-      renderSundays();
-      renderTuesdays();
-      renderRosters();
 
       if (APPS_SCRIPT_WEBAPP_URL && !APPS_SCRIPT_WEBAPP_URL.includes("PASTE_YOUR")) {
         try {
-          const response = await fetch(APPS_SCRIPT_WEBAPP_URL);
-          if (!response.ok) throw new Error("Network response was not ok");
+          // Cache-busting query param ensures latest Google Sheet state
+          const fetchUrl = APPS_SCRIPT_WEBAPP_URL + (APPS_SCRIPT_WEBAPP_URL.includes("?") ? "&" : "?") + "t=" + new Date().getTime();
+          const response = await fetch(fetchUrl);
+          if (!response.ok) throw new Error("HTTP error: " + response.status);
           const liveData = await response.json();
 
-          if (liveData.youthRoster && liveData.youthRoster.length > 0) {
+          if (Array.isArray(liveData.youthRoster)) {
             SCHEDULE_DATA.youthRoster = liveData.youthRoster;
           }
-          if (liveData.leaderRoster && liveData.leaderRoster.length > 0) {
+          if (Array.isArray(liveData.leaderRoster)) {
             SCHEDULE_DATA.leaderRoster = liveData.leaderRoster;
           }
-          if (liveData.sundays && liveData.sundays.length > 0) {
+          if (Array.isArray(liveData.sundays)) {
             SCHEDULE_DATA.sundays = liveData.sundays;
           }
-          if (liveData.tuesdays && liveData.tuesdays.length > 0) {
+          if (Array.isArray(liveData.tuesdays)) {
             SCHEDULE_DATA.tuesdays = liveData.tuesdays;
           }
           if (liveData.photosUrl && liveData.photosUrl.startsWith("http")) {
@@ -480,15 +366,21 @@
           statusPill.className = "px-2 py-0.5 rounded text-[10px] bg-emerald-500/30 text-emerald-200 border border-emerald-400/30";
           statusPill.innerHTML = '<i class="fa-solid fa-check"></i> Live Synced';
         } catch (err) {
-          console.warn("Could not load live Google Sheet data, using cached data:", err);
+          console.warn("Could not load live Google Sheet data:", err);
           const statusPill = document.getElementById('sync-status');
           statusPill.className = "px-2 py-0.5 rounded text-[10px] bg-amber-500/30 text-amber-200 border border-amber-400/30";
-          statusPill.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Using Offline Data';
+          statusPill.innerHTML = '<i class="fa-solid fa-triangle-exclamation"></i> Sync Error';
+          renderSundays();
+          renderTuesdays();
+          renderRosters();
         }
       } else {
         const statusPill = document.getElementById('sync-status');
         statusPill.className = "px-2 py-0.5 rounded text-[10px] bg-slate-500/30 text-slate-300 border border-slate-400/30";
         statusPill.innerHTML = '<i class="fa-solid fa-circle-info"></i> Demo Mode';
+        renderSundays();
+        renderTuesdays();
+        renderRosters();
       }
     }
 
@@ -546,28 +438,33 @@
       // 1. Leaders
       let qaLeaderCount = 0;
       let qbLeaderCount = 0;
-      let floatingName = "Brother Vance";
+      let floatingName = "None Assigned";
 
-      SCHEDULE_DATA.leaderRoster.forEach(l => {
-        const isFloating = l.quorum.toLowerCase().includes('float');
-        if (l.quorum.toLowerCase().includes('quorum a') || l.quorum === 'A') qaLeaderCount++;
-        if (l.quorum.toLowerCase().includes('quorum b') || l.quorum === 'B') qbLeaderCount++;
-        if (isFloating) floatingName = l.name;
+      if (SCHEDULE_DATA.leaderRoster.length === 0) {
+        leadersContainer.innerHTML = `<div class="col-span-3 text-xs text-slate-400 italic py-2">No leaders found in the Roster_Leaders sheet.</div>`;
+      } else {
+        SCHEDULE_DATA.leaderRoster.forEach(l => {
+          const quorumStr = String(l.quorum || "").toLowerCase();
+          const isFloating = quorumStr.includes('float');
+          if (quorumStr.includes('quorum a') || quorumStr === 'a') qaLeaderCount++;
+          if (quorumStr.includes('quorum b') || quorumStr === 'b') qbLeaderCount++;
+          if (isFloating) floatingName = l.name;
 
-        const card = document.createElement('div');
-        card.className = `p-3 rounded-xl border ${isFloating ? 'bg-amber-50 border-amber-200' : 'bg-slate-50 border-slate-200'} flex items-center justify-between text-xs`;
-        card.innerHTML = `
-          <div>
-            <div class="font-bold text-slate-900 text-sm">${l.name}</div>
-            <div class="text-slate-500">${l.role}</div>
-            ${l.phone ? `<div class="text-[11px] text-sky-700 font-medium mt-0.5"><i class="fa-solid fa-phone text-[9px]"></i> ${l.phone}</div>` : ''}
-          </div>
-          <span class="px-2 py-1 rounded text-[10px] font-bold ${isFloating ? 'bg-amber-200 text-amber-800' : 'bg-sky-100 text-sky-800'}">
-            ${l.quorum}
-          </span>
-        `;
-        leadersContainer.appendChild(card);
-      });
+          const card = document.createElement('div');
+          card.className = `p-3 rounded-xl border ${isFloating ? 'bg-amber-50 border-amber-200' : 'bg-slate-50 border-slate-200'} flex items-center justify-between text-xs`;
+          card.innerHTML = `
+            <div>
+              <div class="font-bold text-slate-900 text-sm">${l.name}</div>
+              <div class="text-slate-500">${l.role || 'Advisor'}</div>
+              ${l.phone ? `<div class="text-[11px] text-sky-700 font-medium mt-0.5"><i class="fa-solid fa-phone text-[9px]"></i> ${l.phone}</div>` : ''}
+            </div>
+            <span class="px-2 py-1 rounded text-[10px] font-bold ${isFloating ? 'bg-amber-200 text-amber-800' : 'bg-sky-100 text-sky-800'}">
+              ${l.quorum}
+            </span>
+          `;
+          leadersContainer.appendChild(card);
+        });
+      }
 
       // Update Two-Deep Summary
       document.getElementById('summary-qa').innerHTML = `&bull; Quorum A: <strong>${qaLeaderCount} Fixed Advisors</strong>`;
@@ -578,30 +475,36 @@
       let qaYouthCount = 0;
       let qbYouthCount = 0;
 
-      SCHEDULE_DATA.youthRoster.forEach(y => {
-        const isPresidency = y.calling && !y.calling.toLowerCase().includes('member');
-        const badgeColor = isPresidency ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200';
+      if (SCHEDULE_DATA.youthRoster.length === 0) {
+        qaContainer.innerHTML = `<div class="text-xs text-slate-400 italic py-2">No boys found for Quorum A.</div>`;
+        qbContainer.innerHTML = `<div class="text-xs text-slate-400 italic py-2">No boys found for Quorum B.</div>`;
+      } else {
+        SCHEDULE_DATA.youthRoster.forEach(y => {
+          const isPresidency = y.calling && !y.calling.toLowerCase().includes('member');
+          const badgeColor = isPresidency ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200';
 
-        const row = document.createElement('div');
-        row.className = "p-2.5 rounded-xl border border-slate-100 bg-slate-50 flex items-center justify-between";
-        row.innerHTML = `
-          <div>
-            <div class="font-bold text-slate-800">${y.name}</div>
-            <div class="text-[11px] text-slate-500">${y.parents ? `Parents: ${y.parents}` : ''}</div>
-          </div>
-          <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${badgeColor}">
-            ${y.calling || 'Member'}
-          </span>
-        `;
+          const row = document.createElement('div');
+          row.className = "p-2.5 rounded-xl border border-slate-100 bg-slate-50 flex items-center justify-between";
+          row.innerHTML = `
+            <div>
+              <div class="font-bold text-slate-800">${y.name}</div>
+              <div class="text-[11px] text-slate-500">${y.parents ? `Parents: ${y.parents}` : ''}</div>
+            </div>
+            <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${badgeColor}">
+              ${y.calling || 'Member'}
+            </span>
+          `;
 
-        if (y.quorum.toLowerCase().includes('b')) {
-          qbYouthCount++;
-          qbContainer.appendChild(row);
-        } else {
-          qaYouthCount++;
-          qaContainer.appendChild(row);
-        }
-      });
+          const qStr = String(y.quorum || "").toLowerCase();
+          if (qStr.includes('b')) {
+            qbYouthCount++;
+            qbContainer.appendChild(row);
+          } else {
+            qaYouthCount++;
+            qaContainer.appendChild(row);
+          }
+        });
+      }
 
       document.getElementById('qa-count-badge').innerText = `${qaYouthCount} Boys`;
       document.getElementById('qb-count-badge').innerText = `${qbYouthCount} Boys`;
@@ -618,6 +521,11 @@
 
       const roomA = SCHEDULE_DATA.quorumARoom || "Room 104";
       const roomB = SCHEDULE_DATA.quorumBRoom || "Room 108";
+
+      if (SCHEDULE_DATA.sundays.length === 0) {
+        container.innerHTML = `<div class="col-span-2 text-center text-slate-400 py-8">No Sunday lessons scheduled.</div>`;
+        return;
+      }
 
       SCHEDULE_DATA.sundays.forEach(item => {
         const isSpecial = item.type !== 'Regular';
@@ -693,8 +601,14 @@
       const container = document.getElementById('tuesday-cards-container');
       container.innerHTML = '';
 
+      if (SCHEDULE_DATA.tuesdays.length === 0) {
+        container.innerHTML = `<div class="col-span-2 text-center text-slate-400 py-8">No Tuesday activities scheduled.</div>`;
+        return;
+      }
+
       SCHEDULE_DATA.tuesdays.forEach(item => {
-        const isFamilyWeek = item.category.toLowerCase().includes('family week');
+        const cat = String(item.category || "").toLowerCase();
+        const isFamilyWeek = cat.includes('family');
         const card = document.createElement('div');
         card.className = `p-5 rounded-2xl border ${isFamilyWeek ? 'bg-amber-50/60 border-amber-200' : 'bg-white border-slate-200'} shadow-sm space-y-4`;
 
@@ -702,7 +616,7 @@
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">${item.date}</span>
             <span class="px-2.5 py-1 text-xs font-bold rounded-lg ${isFamilyWeek ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
-              ${item.category}
+              ${item.category || (isFamilyWeek ? 'Family Week' : 'Activity')}
             </span>
           </div>
           <div>
