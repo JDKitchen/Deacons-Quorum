@@ -133,7 +133,7 @@
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-bold border border-emerald-300">Green: Activity</span>
           <span class="px-2.5 py-1 rounded-md bg-rose-100 text-rose-800 font-bold border border-rose-300">Red: Family Week / No Activity</span>
-          <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 font-bold border border-amber-300">Yellow: Temple Activity (RSVP Please.)</span>
+          <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 font-bold border border-amber-300">Yellow: Temple Activity (RSVP)</span>
           <span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 font-bold border border-sky-300">Blue: Combined Activity</span>
           <span class="px-2.5 py-1 rounded-md bg-slate-900 text-slate-100 font-bold border border-slate-700">Charcoal/Black: Camp</span>
         </div>
@@ -147,7 +147,7 @@
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
         <div>
           <h2 class="text-lg font-bold text-slate-900">Quorum Members & Leadership Directory</h2>
-          <p class="text-sm text-slate-500">Click any phone number to dial, or use the direct Call / Text action buttons.</p>
+          <p class="text-sm text-slate-500">Includes member profile photos, presidency callings, and 1-click contact actions.</p>
         </div>
         <button onclick="init()" class="px-3 py-1.5 text-xs bg-sky-50 text-sky-700 hover:bg-sky-100 rounded-lg font-semibold border border-sky-200 transition">
           <i class="fa-solid fa-arrows-rotate"></i> Refresh Roster
@@ -453,6 +453,31 @@
       return String(raw).trim().replace(/[^0-9+]/g, '');
     }
 
+    // Generates a 2-letter monogram for avatar fallbacks
+    function getInitials(name) {
+      if (!name) return 'DQ';
+      const parts = name.trim().split(/\s+/);
+      if (parts.length === 1) return parts[0].substring(0, 2).toUpperCase();
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+
+    // Renders either a clean circle photo or a fallback monogram avatar
+    function renderAvatar(photoUrl, name, sizeClass = "w-10 h-10 text-sm") {
+      const initials = getInitials(name);
+      if (photoUrl && photoUrl.startsWith('http')) {
+        return `
+          <img src="${photoUrl}" alt="${name}" 
+               class="${sizeClass} rounded-full object-cover border-2 border-slate-200 shadow-xs flex-shrink-0"
+               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'${sizeClass} rounded-full bg-gradient-to-tr from-brand-600 to-sky-400 text-white font-bold flex items-center justify-center shadow-xs flex-shrink-0\\'>${initials}</div>'">
+        `;
+      }
+      return `
+        <div class="${sizeClass} rounded-full bg-gradient-to-tr from-brand-600 to-sky-400 text-white font-bold flex items-center justify-center shadow-xs flex-shrink-0">
+          ${initials}
+        </div>
+      `;
+    }
+
     async function init() {
       if (DIRECT_PHOTOS_ALBUM_URL && !DIRECT_PHOTOS_ALBUM_URL.includes("PASTE_YOUR")) {
         SCHEDULE_DATA.photosUrl = DIRECT_PHOTOS_ALBUM_URL.trim();
@@ -666,7 +691,6 @@
       });
     }
 
-    // Helper to evaluate custom color palette for Tuesdays
     function getTuesdayCategoryStyle(catRaw) {
       const cat = String(catRaw || "").toLowerCase().trim();
 
@@ -739,7 +763,6 @@
         const card = document.createElement('div');
         card.className = `p-5 rounded-2xl border ${styleInfo.cardBg} shadow-sm space-y-4`;
 
-        // RSVP logic
         let rsvpButton = '';
         if (!styleInfo.isNoActivity) {
           const rsvpLink = String(item.rsvp || "").trim();
@@ -750,7 +773,6 @@
               </a>
             `;
           } else {
-            // Find lead advisor's phone number from leader roster
             let advisorPhone = '';
             const leaderObj = SCHEDULE_DATA.leaderRoster.find(l => l.name.toLowerCase().includes(item.leader.toLowerCase()) || item.leader.toLowerCase().includes(l.name.toLowerCase()));
             if (leaderObj && leaderObj.phone) {
@@ -774,7 +796,6 @@
           }
         }
 
-        // Temple tag reminder
         let templeBanner = '';
         if (styleInfo.isTemple) {
           templeBanner = `
@@ -841,16 +862,20 @@
 
           const telNumber = cleanPhone(l.phone);
           const hasPhone = telNumber.length > 0;
+          const avatarHtml = renderAvatar(l.photo, l.name, "w-11 h-11 text-xs");
 
           const card = document.createElement('div');
           card.className = `p-3.5 rounded-xl border ${isFloating ? 'bg-amber-50 border-amber-200' : 'bg-slate-50 border-slate-200'} flex flex-col justify-between text-xs space-y-2.5`;
           card.innerHTML = `
-            <div class="flex items-start justify-between gap-2">
-              <div>
-                <div class="font-bold text-slate-900 text-sm">${l.name}</div>
-                <div class="text-slate-500">${l.role || 'Advisor'}</div>
+            <div class="flex items-center justify-between gap-2.5">
+              <div class="flex items-center gap-2.5">
+                ${avatarHtml}
+                <div>
+                  <div class="font-bold text-slate-900 text-sm">${l.name}</div>
+                  <div class="text-slate-500 text-[11px]">${l.role || 'Advisor'}</div>
+                </div>
               </div>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isFloating ? 'bg-amber-200 text-amber-800' : 'bg-sky-100 text-sky-800'} whitespace-nowrap">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isFloating ? 'bg-amber-200 text-amber-800' : 'bg-sky-100 text-sky-800'} whitespace-nowrap self-start">
                 ${l.quorum}
               </span>
             </div>
@@ -890,17 +915,23 @@
           const badgeColor = isPresidency ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200';
           const telNumber = cleanPhone(y.phone);
           const hasPhone = telNumber.length > 0;
+          const avatarHtml = renderAvatar(y.photo, y.name, "w-10 h-10 text-xs");
 
           const row = document.createElement('div');
           row.className = "p-3 rounded-xl border border-slate-100 bg-slate-50 space-y-2";
           row.innerHTML = `
-            <div class="flex items-center justify-between">
-              <div class="font-bold text-slate-800 text-sm">${y.name}</div>
-              <span class="px-2 py-0.5 rounded text-[11px] font-semibold border ${badgeColor}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2.5">
+                ${avatarHtml}
+                <div>
+                  <div class="font-bold text-slate-800 text-sm">${y.name}</div>
+                  <div class="text-[11px] text-slate-500">${y.parents ? `Parents: <strong class="text-slate-700">${y.parents}</strong>` : ''}</div>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded text-[10px] font-semibold border ${badgeColor} whitespace-nowrap self-start">
                 ${y.calling || 'Member'}
               </span>
             </div>
-            <div class="text-[11px] text-slate-500">${y.parents ? `Parents: <strong class="text-slate-700">${y.parents}</strong>` : ''}</div>
             ${hasPhone ? `
               <div class="flex items-center justify-between pt-2 border-t border-slate-200/60">
                 <a href="tel:${telNumber}" class="text-[12px] text-sky-700 hover:text-sky-900 hover:underline font-mono font-semibold flex items-center gap-1.5" title="Call parent">
