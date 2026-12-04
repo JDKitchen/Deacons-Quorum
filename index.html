@@ -59,20 +59,24 @@
       </div>
     </div>
 
+    <!-- MAIN NAVIGATION TABS -->
     <div class="max-w-6xl mx-auto px-4 flex border-t border-white/10 overflow-x-auto text-sm">
-      <button onclick="switchTab('sunday')" id="tab-sunday" class="px-5 py-3 font-semibold border-b-2 border-sky-400 text-sky-300 flex items-center gap-2 whitespace-nowrap">
+      <button onclick="switchTab('sunday')" id="tab-sunday" class="px-4 py-3 font-semibold border-b-2 border-sky-400 text-sky-300 flex items-center gap-2 whitespace-nowrap">
         <i class="fa-solid fa-book-bible"></i> Sunday Lessons
       </button>
-      <button onclick="switchTab('tuesday')" id="tab-tuesday" class="px-5 py-3 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap">
+      <button onclick="switchTab('tuesday')" id="tab-tuesday" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap">
         <i class="fa-solid fa-calendar-days"></i> Tuesday Activities
       </button>
-      <button onclick="switchTab('roster')" id="tab-roster" class="px-5 py-3 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap">
-        <i class="fa-solid fa-users"></i> Quorum & Leader Roster
+      <button onclick="switchTab('roster')" id="tab-roster" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap">
+        <i class="fa-solid fa-users"></i> Quorum & Leaders
       </button>
-      <button onclick="switchTab('presidency')" id="tab-presidency" class="px-5 py-3 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap">
+      <button onclick="switchTab('groupme')" id="tab-groupme" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap">
+        <i class="fa-solid fa-comments"></i> GroupMe & Feed
+      </button>
+      <button onclick="switchTab('presidency')" id="tab-presidency" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap">
         <i class="fa-solid fa-users-rectangle"></i> Presidency Meeting
       </button>
-      <button onclick="switchTab('camps')" id="tab-camps" class="px-5 py-3 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap">
+      <button onclick="switchTab('camps')" id="tab-camps" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap">
         <i class="fa-solid fa-campground"></i> Camps & Resources
       </button>
     </div>
@@ -87,10 +91,22 @@
           <h2 class="text-lg font-bold text-slate-900">Sunday Teaching Rotations</h2>
           <p class="text-sm text-slate-500">Co-teaching model: 1 boy (5–10 min spiritual thought) + 1 adult advisor (remainder)</p>
         </div>
-        <div class="flex bg-slate-100 p-1 rounded-xl text-sm font-semibold">
-          <button onclick="toggleQuorum('A')" id="btn-qa" class="px-4 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Quorum A</button>
-          <button onclick="toggleQuorum('B')" id="btn-qb" class="px-4 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Quorum B</button>
-          <button onclick="toggleQuorum('ALL')" id="btn-all" class="px-4 py-1.5 rounded-lg bg-white shadow-sm text-brand-700 font-bold transition">Side-by-Side</button>
+        <div class="flex items-center gap-3">
+          <div class="flex bg-slate-100 p-1 rounded-xl text-sm font-semibold">
+            <button onclick="toggleQuorum('A')" id="btn-qa" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Quorum A</button>
+            <button onclick="toggleQuorum('B')" id="btn-qb" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Quorum B</button>
+            <button onclick="toggleQuorum('ALL')" id="btn-all" class="px-3.5 py-1.5 rounded-lg bg-white shadow-sm text-brand-700 font-bold transition">Side-by-Side</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- COLOR SCHEME LEGEND -->
+      <div class="p-3 bg-white rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <span class="font-bold text-slate-700"><i class="fa-solid fa-palette text-sky-600 mr-1"></i> Color Legend:</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold border border-sky-200">Regular Sunday</span>
+          <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-700 font-semibold border border-purple-200">5th Sunday (Bishopric)</span>
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold border border-amber-200">Conference Weekend</span>
         </div>
       </div>
 
@@ -99,20 +115,32 @@
 
     <!-- TAB 2: TUESDAY ACTIVITIES -->
     <section id="view-tuesday" class="space-y-6 hidden">
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
+      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-bold text-slate-900">Tuesday Combined Activities</h2>
           <p class="text-sm text-slate-500">Combined Quorum A & B events. Note: 1st Tuesday of the month is always Family Week.</p>
         </div>
-        <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-lg font-medium">
-          <i class="fa-solid fa-house"></i> 1st Week = Family Week
-        </span>
+        <div class="flex items-center gap-2">
+          <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-lg font-medium">
+            <i class="fa-solid fa-house"></i> 1st Week = Family Week
+          </span>
+        </div>
+      </div>
+
+      <!-- TUESDAY COLOR LEGEND -->
+      <div class="p-3 bg-white rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+        <span class="font-bold text-slate-700"><i class="fa-solid fa-palette text-emerald-600 mr-1"></i> Activity Legend:</span>
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold border border-emerald-200">Combined Activity</span>
+          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold border border-amber-200">Family Week (Home)</span>
+          <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-semibold border border-indigo-200">RSVP Required</span>
+        </div>
       </div>
 
       <div id="tuesday-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
     </section>
 
-    <!-- TAB 3: ROSTERS & PRESIDENCY CALLINGS -->
+    <!-- TAB 3: ROSTERS & DIRECTORY -->
     <section id="view-roster" class="space-y-6 hidden">
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
         <div>
@@ -164,7 +192,61 @@
       </div>
     </section>
 
-    <!-- TAB 4: PRESIDENCY PORTAL -->
+    <!-- TAB 4: GROUPME HUB & ANNOUNCEMENTS FEED -->
+    <section id="view-groupme" class="space-y-6 hidden">
+      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i class="fa-solid fa-comments text-sky-600"></i> Quorum GroupMe Channel & Updates
+            </h2>
+            <p class="text-sm text-slate-500">Official ward channel for parent updates, teaching reminders, and activity logistics.</p>
+          </div>
+          <button onclick="openGroupMe()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center gap-2 shadow transition">
+            <i class="fa-solid fa-arrow-up-right-from-square"></i> Open GroupMe Chat
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
+          <div class="p-4 rounded-xl bg-sky-50 border border-sky-100 space-y-2">
+            <div class="text-xs font-bold text-sky-900 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-bell"></i> Automated Reminders
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              Our bot automatically posts <strong>Sunday Teaching Reminders</strong> on Thursday mornings (9:00 AM) and <strong>Tuesday Activity Details</strong> on Monday afternoons (2:00 PM).
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100 space-y-2">
+            <div class="text-xs font-bold text-emerald-900 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-shield-halved"></i> Privacy Notice
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              To protect youth privacy, GroupMe strictly blocks third-party website embedding. Tapping the button launches GroupMe securely in your phone app or browser.
+            </p>
+          </div>
+
+          <div class="p-4 rounded-xl bg-purple-50 border border-purple-100 space-y-2">
+            <div class="text-xs font-bold text-purple-900 uppercase tracking-wider flex items-center gap-1.5">
+              <i class="fa-solid fa-user-plus"></i> Join the Group
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              New parents or advisors can click below to join the chat directly using our official ward invite link.
+            </p>
+            <button onclick="openGroupMeJoin()" class="mt-1 text-xs font-bold text-purple-700 hover:text-purple-900 underline block">
+              Join GroupMe Channel &rarr;
+            </button>
+          </div>
+        </div>
+
+        <div class="border-t border-slate-100 pt-4">
+          <h3 class="font-bold text-slate-800 text-sm mb-3">Recent Scheduled Broadcasts (Preview)</h3>
+          <div id="groupme-preview-feed" class="space-y-3 text-xs"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 5: PRESIDENCY PORTAL -->
     <section id="view-presidency" class="space-y-6 hidden">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
         <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
@@ -246,39 +328,77 @@
       </div>
     </section>
 
-    <!-- TAB 5: CAMPS & RESOURCES -->
+    <!-- TAB 6: CAMPS & RESOURCES -->
     <section id="view-camps" class="space-y-6 hidden">
       <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-        <h3 class="font-bold text-slate-900 text-lg mb-2">High Adventure & Camp Resources</h3>
-        <p class="text-sm text-slate-500 mb-6">Central place for parents to find permission slips, packing lists, and temple schedules.</p>
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+          <div>
+            <h3 class="font-bold text-slate-900 text-lg">High Adventure & Camp Resources</h3>
+            <p class="text-sm text-slate-500">Official permission slips, packing checklists, and temple baptism sign-ups.</p>
+          </div>
+          <div class="text-xs bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg">
+            <i class="fa-solid fa-cloud text-sky-600"></i> Hosted in Ward Google Drive
+          </div>
+        </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
-          <div class="p-4 rounded-xl border border-sky-100 bg-sky-50/50 space-y-2">
-            <div class="w-8 h-8 rounded-lg bg-sky-500 text-white flex items-center justify-center font-bold">
-              <i class="fa-solid fa-file-shield"></i>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- CARD 1: PERMISSION FORM -->
+          <div class="p-5 rounded-2xl border border-sky-100 bg-sky-50/50 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+                <i class="fa-solid fa-file-shield"></i>
+              </div>
+              <h4 class="font-bold text-slate-800 text-base">Activity Permission Form</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Standard Church Activity & Medical Permission Form required for all overnights, camps, and out-of-boundary events.
+              </p>
             </div>
-            <h4 class="font-bold text-slate-800 text-sm">Activity Permission Form</h4>
-            <p class="text-xs text-slate-600">Standard Church Activity & Medical Permission Form required for all overnights.</p>
-            <a href="#" class="inline-block text-xs font-bold text-sky-600 hover:text-sky-800 pt-1">Download PDF &rarr;</a>
+            <button onclick="openResource('permission')" class="w-full py-2 px-3 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition shadow">
+              <i class="fa-solid fa-download"></i> Download Form PDF
+            </button>
           </div>
 
-          <div class="p-4 rounded-xl border border-emerald-100 bg-emerald-50/50 space-y-2">
-            <div class="w-8 h-8 rounded-lg bg-emerald-500 text-white flex items-center justify-center font-bold">
-              <i class="fa-solid fa-person-hiking"></i>
+          <!-- CARD 2: PACKING CHECKLIST -->
+          <div class="p-5 rounded-2xl border border-emerald-100 bg-emerald-50/50 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+                <i class="fa-solid fa-person-hiking"></i>
+              </div>
+              <h4 class="font-bold text-slate-800 text-base">Camp Packing Checklist</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Essential 10 camping items, sleeping bags, mess kits, warm layers, and hydration gear for high-adventure campouts.
+              </p>
             </div>
-            <h4 class="font-bold text-slate-800 text-sm">Camp Packing Checklist</h4>
-            <p class="text-xs text-slate-600">Essential 10 camping items, sleeping bags, mess kits, and hydration gear for boys.</p>
-            <a href="#" class="inline-block text-xs font-bold text-emerald-600 hover:text-emerald-800 pt-1">View Checklist &rarr;</a>
+            <button onclick="openResource('packing')" class="w-full py-2 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition shadow">
+              <i class="fa-solid fa-list-check"></i> View Packing List
+            </button>
           </div>
 
-          <div class="p-4 rounded-xl border border-indigo-100 bg-indigo-50/50 space-y-2">
-            <div class="w-8 h-8 rounded-lg bg-indigo-500 text-white flex items-center justify-center font-bold">
-              <i class="fa-solid fa-place-of-worship"></i>
+          <!-- CARD 3: TEMPLE BAPTISMS -->
+          <div class="p-5 rounded-2xl border border-indigo-100 bg-indigo-50/50 flex flex-col justify-between space-y-4">
+            <div class="space-y-2">
+              <div class="w-10 h-10 rounded-xl bg-indigo-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
+                <i class="fa-solid fa-place-of-worship"></i>
+              </div>
+              <h4 class="font-bold text-slate-800 text-base">Temple Baptisms Sign-up</h4>
+              <p class="text-xs text-slate-600 leading-relaxed">
+                Check recommend expiration dates and sign up for quarterly quorum baptism slots at our assigned temple.
+              </p>
             </div>
-            <h4 class="font-bold text-slate-800 text-sm">Temple Baptisms Sign-up</h4>
-            <p class="text-xs text-slate-600">Check current temple recommend validity and sign up for quarterly quorum baptism slots.</p>
-            <a href="#" class="inline-block text-xs font-bold text-indigo-600 hover:text-indigo-800 pt-1">Baptism Slots &rarr;</a>
+            <button onclick="openResource('temple')" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition shadow">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Temple Sign-up Form
+            </button>
           </div>
+        </div>
+
+        <!-- HOW TO UPDATE RESOURCES -->
+        <div class="mt-8 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
+          <div class="font-bold text-slate-800 flex items-center gap-1.5">
+            <i class="fa-solid fa-circle-question text-sky-600"></i> How to update these documents:
+          </div>
+          <p>
+            Upload your ward's PDF or Google Doc to Google Drive, right-click &gt; <strong>Share &gt; Anyone with the link can view</strong>, and paste the link into the configuration block in <code>index.html</code> (lines 485–490).
+          </p>
         </div>
       </div>
     </section>
@@ -296,11 +416,19 @@
     // CONFIGURATION: PASTE YOUR LINKS HERE
     // =========================================================================
 
-    // 1. Paste your direct Google Photos Album Sharing Link
+    // 1. Google Photos Shared Album Link
     const DIRECT_PHOTOS_ALBUM_URL = "https://photos.google.com/share/AF1QipPg38Rm08zKwOynqAX4hRX2C-2dWHpqP_vLZbPL3Nl_EFTb1_R73ytDMLq6ptbdTA?key=US05LTlMSzNOdkdUVGZzVTNENGpRQXBIdDQ0N1dB";
 
-    // 2. Paste your Google Apps Script Web App Deployment URL (ending in /exec)
+    // 2. Google Apps Script Web App Deployment URL (ending in /exec)
     const APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyU0Z1yCXf8yZoqhCZ37QdEYfBWvfyjhVIotd59_od3oj-OhQCpGNOsx1HoCzMf8EWu/exec";
+
+    // 3. Camp & Resource Links (Replace with your Google Drive / Google Form sharing links)
+    const CAMP_PERMISSION_FORM_URL = "https://www.churchofjesuschrist.org/bc/content/shared/content/english/pdf/callings/young-men/10857_Activity_Permission_and_Medical_Release.pdf";
+    const CAMP_PACKING_LIST_URL = "https://drive.google.com";
+    const TEMPLE_SIGNUP_URL = "https://forms.google.com";
+
+    // 4. GroupMe Web / Join Link
+    const GROUPME_DIRECT_URL = "https://web.groupme.com";
 
     // =========================================================================
 
@@ -312,30 +440,15 @@
       sundays: [],
       tuesdays: [],
       floatingAdvisorAssignment: "Quorum A Room",
-      photosUrl: ""
+      photosUrl: "",
+      groupmeJoinUrl: ""
     };
 
     let activeQuorumFilter = 'ALL';
 
     function cleanPhone(raw) {
       if (!raw) return '';
-      // Strip everything except numbers and a leading plus
-      const cleaned = String(raw).trim().replace(/[^0-9+]/g, '');
-      return cleaned;
-    }
-
-    function directCall(phone) {
-      const num = cleanPhone(phone);
-      if (num) {
-        window.location.href = 'tel:' + num;
-      }
-    }
-
-    function directSms(phone) {
-      const num = cleanPhone(phone);
-      if (num) {
-        window.location.href = 'sms:' + num;
-      }
+      return String(raw).trim().replace(/[^0-9+]/g, '');
     }
 
     async function init() {
@@ -352,35 +465,21 @@
           if (!response.ok) throw new Error("HTTP error: " + response.status);
           const liveData = await response.json();
 
-          if (Array.isArray(liveData.youthRoster)) {
-            SCHEDULE_DATA.youthRoster = liveData.youthRoster;
-          }
-          if (Array.isArray(liveData.leaderRoster)) {
-            SCHEDULE_DATA.leaderRoster = liveData.leaderRoster;
-          }
-          if (Array.isArray(liveData.sundays)) {
-            SCHEDULE_DATA.sundays = liveData.sundays;
-          }
-          if (Array.isArray(liveData.tuesdays)) {
-            SCHEDULE_DATA.tuesdays = liveData.tuesdays;
-          }
-          if (liveData.photosUrl && liveData.photosUrl.startsWith("http")) {
-            SCHEDULE_DATA.photosUrl = liveData.photosUrl.trim();
-          }
-          if (liveData.quorumARoom) {
-            SCHEDULE_DATA.quorumARoom = liveData.quorumARoom;
-          }
-          if (liveData.quorumBRoom) {
-            SCHEDULE_DATA.quorumBRoom = liveData.quorumBRoom;
-          }
-          if (liveData.floatingAdvisorAssignment) {
-            setFloatingAdvisor(liveData.floatingAdvisorAssignment);
-          }
+          if (Array.isArray(liveData.youthRoster)) SCHEDULE_DATA.youthRoster = liveData.youthRoster;
+          if (Array.isArray(liveData.leaderRoster)) SCHEDULE_DATA.leaderRoster = liveData.leaderRoster;
+          if (Array.isArray(liveData.sundays)) SCHEDULE_DATA.sundays = liveData.sundays;
+          if (Array.isArray(liveData.tuesdays)) SCHEDULE_DATA.tuesdays = liveData.tuesdays;
+          if (liveData.photosUrl && liveData.photosUrl.startsWith("http")) SCHEDULE_DATA.photosUrl = liveData.photosUrl.trim();
+          if (liveData.groupmeJoinUrl) SCHEDULE_DATA.groupmeJoinUrl = liveData.groupmeJoinUrl.trim();
+          if (liveData.quorumARoom) SCHEDULE_DATA.quorumARoom = liveData.quorumARoom;
+          if (liveData.quorumBRoom) SCHEDULE_DATA.quorumBRoom = liveData.quorumBRoom;
+          if (liveData.floatingAdvisorAssignment) setFloatingAdvisor(liveData.floatingAdvisorAssignment);
 
           renderRooms();
           renderSundays();
           renderTuesdays();
           renderRosters();
+          renderGroupMePreview();
 
           const statusPill = document.getElementById('sync-status');
           statusPill.className = "px-2 py-0.5 rounded text-[10px] bg-emerald-500/30 text-emerald-200 border border-emerald-400/30";
@@ -393,6 +492,7 @@
           renderSundays();
           renderTuesdays();
           renderRosters();
+          renderGroupMePreview();
         }
       } else {
         const statusPill = document.getElementById('sync-status');
@@ -401,6 +501,7 @@
         renderSundays();
         renderTuesdays();
         renderRosters();
+        renderGroupMePreview();
       }
     }
 
@@ -420,30 +521,227 @@
     }
 
     function switchTab(tabId) {
-      ['sunday', 'tuesday', 'roster', 'presidency', 'camps'].forEach(t => {
-        document.getElementById(`view-${t}`).classList.add('hidden');
-        document.getElementById(`tab-${t}`).classList.remove('border-sky-400', 'text-sky-300', 'font-semibold');
-        document.getElementById(`tab-${t}`).classList.add('border-transparent', 'text-slate-300');
+      ['sunday', 'tuesday', 'roster', 'groupme', 'presidency', 'camps'].forEach(t => {
+        const el = document.getElementById(`view-${t}`);
+        const tab = document.getElementById(`tab-${t}`);
+        if (el) el.classList.add('hidden');
+        if (tab) {
+          tab.classList.remove('border-sky-400', 'text-sky-300', 'font-semibold');
+          tab.classList.add('border-transparent', 'text-slate-300');
+        }
       });
 
-      document.getElementById(`view-${tabId}`).classList.remove('hidden');
-      document.getElementById(`tab-${tabId}`).classList.add('border-sky-400', 'text-sky-300', 'font-semibold');
-      document.getElementById(`tab-${tabId}`).classList.remove('border-transparent', 'text-slate-300');
+      const activeEl = document.getElementById(`view-${tabId}`);
+      const activeTab = document.getElementById(`tab-${tabId}`);
+      if (activeEl) activeEl.classList.remove('hidden');
+      if (activeTab) {
+        activeTab.classList.add('border-sky-400', 'text-sky-300', 'font-semibold');
+        activeTab.classList.remove('border-transparent', 'text-slate-300');
+      }
     }
 
     function toggleQuorum(filter) {
       activeQuorumFilter = filter;
       ['qa', 'qb', 'all'].forEach(id => {
         const btn = document.getElementById(`btn-${id}`);
-        btn.classList.remove('bg-white', 'shadow-sm', 'text-brand-700', 'font-bold');
-        btn.classList.add('text-slate-600');
+        if (btn) {
+          btn.classList.remove('bg-white', 'shadow-sm', 'text-brand-700', 'font-bold');
+          btn.classList.add('text-slate-600');
+        }
       });
 
       const activeBtn = document.getElementById(`btn-${filter.toLowerCase()}`);
-      activeBtn.classList.add('bg-white', 'shadow-sm', 'text-brand-700', 'font-bold');
-      activeBtn.classList.remove('text-slate-600');
+      if (activeBtn) {
+        activeBtn.classList.add('bg-white', 'shadow-sm', 'text-brand-700', 'font-bold');
+        activeBtn.classList.remove('text-slate-600');
+      }
 
       renderSundays();
+    }
+
+    function renderSundays() {
+      const container = document.getElementById('sunday-cards-container');
+      container.innerHTML = '';
+
+      const roomA = SCHEDULE_DATA.quorumARoom || "Room 104";
+      const roomB = SCHEDULE_DATA.quorumBRoom || "Room 108";
+
+      if (SCHEDULE_DATA.sundays.length === 0) {
+        container.innerHTML = `<div class="col-span-2 text-center text-slate-400 py-8">No Sunday lessons scheduled.</div>`;
+        return;
+      }
+
+      SCHEDULE_DATA.sundays.forEach(item => {
+        const isSpecial = item.type !== 'Regular';
+        const card = document.createElement('div');
+        card.className = `p-5 rounded-2xl border ${isSpecial ? 'bg-amber-50/50 border-amber-200' : 'bg-white border-slate-200'} shadow-sm space-y-4`;
+
+        let specialTag = '';
+        if (item.type === '5th Sunday') {
+          specialTag = `<span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-purple-100 text-purple-700 border border-purple-200">5th Sunday (Bishopric)</span>`;
+        } else if (item.type.includes('Conference')) {
+          specialTag = `<span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-amber-100 text-amber-800 border border-amber-200">Conference Weekend</span>`;
+        } else {
+          specialTag = `<span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-sky-100 text-sky-800 border border-sky-200">Regular Sunday</span>`;
+        }
+
+        // Clickable resource parser
+        let resourceSnippet = '';
+        const resStr = String(item.resource || "").trim();
+        const urlMatch = resStr.match(/(https?:\/\/[^\s]+)/g);
+
+        if (urlMatch && urlMatch.length > 0) {
+          const directUrl = urlMatch[0];
+          const label = resStr.replace(directUrl, '').trim() || 'Open Lesson Material';
+          resourceSnippet = `
+            <div class="mt-2">
+              <a href="${directUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition">
+                <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> ${label}
+              </a>
+            </div>
+          `;
+        } else if (resStr) {
+          resourceSnippet = `
+            <p class="text-xs text-slate-500 mt-1">
+              <i class="fa-solid fa-bookmark text-sky-500 mr-1"></i> ${resStr}
+            </p>
+          `;
+        }
+
+        let teachingContent = '';
+        if (isSpecial) {
+          teachingContent = `
+            <div class="p-3 bg-white/80 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1">
+              <div><strong>Format:</strong> ${item.topic}</div>
+              <div><strong>Instructor:</strong> ${item.qaLeader || item.qbLeader || 'Bishopric'}</div>
+            </div>
+          `;
+        } else {
+          teachingContent = `
+            <div class="grid grid-cols-1 ${activeQuorumFilter === 'ALL' ? 'sm:grid-cols-2' : ''} gap-3">
+              ${(activeQuorumFilter === 'ALL' || activeQuorumFilter === 'A') ? `
+                <div class="p-3 bg-sky-50/60 rounded-xl border border-sky-100">
+                  <div class="text-xs font-bold text-sky-900 mb-1 flex items-center justify-between">
+                    <span>Quorum A</span>
+                    <span class="text-[10px] bg-sky-200/60 text-sky-800 px-1.5 py-0.5 rounded font-bold">${roomA}</span>
+                  </div>
+                  <div class="text-xs text-slate-700 space-y-0.5">
+                    <div><span class="text-slate-500">5-10m Thought:</span> <strong>${item.qaYouth}</strong></div>
+                    <div><span class="text-slate-500">Adult Leader:</span> <strong>${item.qaLeader}</strong></div>
+                  </div>
+                </div>
+              ` : ''}
+
+              ${(activeQuorumFilter === 'ALL' || activeQuorumFilter === 'B') ? `
+                <div class="p-3 bg-indigo-50/60 rounded-xl border border-indigo-100">
+                  <div class="text-xs font-bold text-indigo-900 mb-1 flex items-center justify-between">
+                    <span>Quorum B</span>
+                    <span class="text-[10px] bg-indigo-200/60 text-indigo-800 px-1.5 py-0.5 rounded font-bold">${roomB}</span>
+                  </div>
+                  <div class="text-xs text-slate-700 space-y-0.5">
+                    <div><span class="text-slate-500">5-10m Thought:</span> <strong>${item.qbYouth}</strong></div>
+                    <div><span class="text-slate-500">Adult Leader:</span> <strong>${item.qbLeader}</strong></div>
+                  </div>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">${item.date}</span>
+            ${specialTag}
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">${item.topic}</h3>
+            ${resourceSnippet}
+          </div>
+          ${teachingContent}
+        `;
+
+        container.appendChild(card);
+      });
+    }
+
+    function renderTuesdays() {
+      const container = document.getElementById('tuesday-cards-container');
+      container.innerHTML = '';
+
+      if (SCHEDULE_DATA.tuesdays.length === 0) {
+        container.innerHTML = `<div class="col-span-2 text-center text-slate-400 py-8">No Tuesday activities scheduled.</div>`;
+        return;
+      }
+
+      SCHEDULE_DATA.tuesdays.forEach(item => {
+        const cat = String(item.category || "").toLowerCase();
+        const isFamilyWeek = cat.includes('family');
+        const card = document.createElement('div');
+        card.className = `p-5 rounded-2xl border ${isFamilyWeek ? 'bg-amber-50/60 border-amber-200' : 'bg-white border-slate-200'} shadow-sm space-y-4`;
+
+        // RSVP logic
+        let rsvpButton = '';
+        if (!isFamilyWeek) {
+          const rsvpLink = String(item.rsvp || "").trim();
+          if (rsvpLink && rsvpLink.startsWith('http')) {
+            rsvpButton = `
+              <a href="${rsvpLink}" target="_blank" rel="noopener" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition shadow-xs">
+                <i class="fa-solid fa-clipboard-check"></i> RSVP Form Link
+              </a>
+            `;
+          } else {
+            // Find lead advisor's phone number from leader roster
+            let advisorPhone = '';
+            const leaderObj = SCHEDULE_DATA.leaderRoster.find(l => l.name.toLowerCase().includes(item.leader.toLowerCase()) || item.leader.toLowerCase().includes(l.name.toLowerCase()));
+            if (leaderObj && leaderObj.phone) {
+              advisorPhone = cleanPhone(leaderObj.phone);
+            }
+
+            if (advisorPhone) {
+              const smsText = encodeURIComponent(`Hi ${item.leader}, my son will attend the ${item.title} activity on ${item.date}!`);
+              rsvpButton = `
+                <a href="sms:${advisorPhone}?body=${smsText}" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition border border-slate-200">
+                  <i class="fa-solid fa-comment-sms text-emerald-600"></i> Text RSVP to ${item.leader}
+                </a>
+              `;
+            } else {
+              rsvpButton = `
+                <button onclick="alert('To RSVP, please message ${item.leader} or reply in the Quorum GroupMe chat!')" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition border border-slate-200">
+                  <i class="fa-solid fa-envelope"></i> RSVP Info
+                </button>
+              `;
+            }
+          }
+        }
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">${item.date}</span>
+            <span class="px-2.5 py-1 text-xs font-bold rounded-lg ${isFamilyWeek ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200'}">
+              ${item.category || (isFamilyWeek ? 'Family Week' : 'Activity')}
+            </span>
+          </div>
+          <div>
+            <h3 class="font-bold text-slate-900 text-base">${item.title}</h3>
+            ${!isFamilyWeek ? `<p class="text-xs text-slate-500 mt-0.5"><i class="fa-regular fa-clock text-emerald-600"></i> ${item.time || '7:00 - 8:15 PM'}</p>` : ''}
+          </div>
+
+          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5 text-xs text-slate-700">
+            <div><strong class="text-slate-900"><i class="fa-solid fa-location-dot text-rose-500 w-4"></i> Location:</strong> ${item.location}</div>
+            <div><strong class="text-slate-900"><i class="fa-solid fa-shirt text-indigo-500 w-4"></i> Bring/Wear:</strong> ${item.bring}</div>
+            ${!isFamilyWeek ? `
+              <div class="pt-1.5 border-t border-slate-200/60 grid grid-cols-2 gap-2 text-slate-600">
+                <div><span class="text-slate-400">Lead Advisor:</span> <br><strong>${item.leader}</strong></div>
+                <div><span class="text-slate-400">Treats:</span> <br><strong>${item.treats}</strong></div>
+              </div>
+            ` : ''}
+          </div>
+
+          ${rsvpButton}
+        `;
+
+        container.appendChild(card);
+      });
     }
 
     function renderRosters() {
@@ -455,13 +753,12 @@
       qaContainer.innerHTML = '';
       qbContainer.innerHTML = '';
 
-      // 1. Leaders
       let qaLeaderCount = 0;
       let qbLeaderCount = 0;
       let floatingName = "None Assigned";
 
       if (SCHEDULE_DATA.leaderRoster.length === 0) {
-        leadersContainer.innerHTML = `<div class="col-span-3 text-xs text-slate-400 italic py-2">No leaders found in the Roster_Leaders sheet.</div>`;
+        leadersContainer.innerHTML = `<div class="col-span-3 text-xs text-slate-400 italic py-2">No leaders found in Roster_Leaders sheet.</div>`;
       } else {
         SCHEDULE_DATA.leaderRoster.forEach(l => {
           const quorumStr = String(l.quorum || "").toLowerCase();
@@ -505,12 +802,10 @@
         });
       }
 
-      // Update Two-Deep Summary
       document.getElementById('summary-qa').innerHTML = `&bull; Quorum A: <strong>${qaLeaderCount} Fixed Advisors</strong>`;
       document.getElementById('summary-qb').innerHTML = `&bull; Quorum B: <strong>${qbLeaderCount} Fixed Advisors</strong>`;
       document.getElementById('summary-float').innerHTML = `&bull; Floating: <strong>${floatingName} (Sub Coverage)</strong>`;
 
-      // 2. Youth
       let qaYouthCount = 0;
       let qbYouthCount = 0;
 
@@ -571,129 +866,59 @@
       `;
     }
 
-    function renderSundays() {
-      const container = document.getElementById('sunday-cards-container');
+    function renderGroupMePreview() {
+      const container = document.getElementById('groupme-preview-feed');
+      if (!container) return;
       container.innerHTML = '';
 
-      const roomA = SCHEDULE_DATA.quorumARoom || "Room 104";
-      const roomB = SCHEDULE_DATA.quorumBRoom || "Room 108";
+      const nextSunday = SCHEDULE_DATA.sundays.find(s => s.type === 'Regular') || SCHEDULE_DATA.sundays[0];
+      const nextTuesday = SCHEDULE_DATA.tuesdays[0];
 
-      if (SCHEDULE_DATA.sundays.length === 0) {
-        container.innerHTML = `<div class="col-span-2 text-center text-slate-400 py-8">No Sunday lessons scheduled.</div>`;
-        return;
+      if (nextSunday) {
+        const item = document.createElement('div');
+        item.className = "p-3.5 rounded-xl border border-sky-100 bg-sky-50/50 space-y-1.5";
+        item.innerHTML = `
+          <div class="flex items-center justify-between font-bold text-sky-900">
+            <span><i class="fa-solid fa-paper-plane mr-1 text-sky-600"></i> Thursday Broadcast: Sunday Lesson</span>
+            <span class="text-[10px] bg-sky-200/60 px-2 py-0.5 rounded">${nextSunday.date}</span>
+          </div>
+          <p class="text-slate-700 font-mono text-[11px] leading-relaxed bg-white p-2.5 rounded-lg border border-sky-100 whitespace-pre-line">
+            Deacons Quorum Sunday Lesson (${nextSunday.date})
+            Topic: ${nextSunday.topic}
+            Resource: ${nextSunday.resource}
+
+            Quorum A (${SCHEDULE_DATA.quorumARoom}):
+            - 5-10 min Youth Thought: ${nextSunday.qaYouth}
+            - Lead Advisor: ${nextSunday.qaLeader}
+
+            Quorum B (${SCHEDULE_DATA.quorumBRoom}):
+            - 5-10 min Youth Thought: ${nextSunday.qbYouth}
+            - Lead Advisor: ${nextSunday.qbLeader}
+          </p>
+        `;
+        container.appendChild(item);
       }
 
-      SCHEDULE_DATA.sundays.forEach(item => {
-        const isSpecial = item.type !== 'Regular';
-        const card = document.createElement('div');
-        card.className = `p-5 rounded-2xl border ${isSpecial ? 'bg-amber-50/50 border-amber-200' : 'bg-white border-slate-200'} shadow-sm space-y-4`;
-
-        let specialTag = '';
-        if (item.type === '5th Sunday') {
-          specialTag = `<span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-purple-100 text-purple-700">5th Sunday (Bishopric)</span>`;
-        } else if (item.type.includes('Conference')) {
-          specialTag = `<span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-amber-100 text-amber-800">Conference Weekend</span>`;
-        } else {
-          specialTag = `<span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-sky-100 text-sky-800">Regular Sunday</span>`;
-        }
-
-        let teachingContent = '';
-        if (isSpecial) {
-          teachingContent = `
-            <div class="p-3 bg-white/80 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1">
-              <div><strong>Format:</strong> ${item.topic}</div>
-              <div><strong>Instructor:</strong> ${item.qaLeader || item.qbLeader || 'Bishopric'}</div>
-            </div>
-          `;
-        } else {
-          teachingContent = `
-            <div class="grid grid-cols-1 ${activeQuorumFilter === 'ALL' ? 'sm:grid-cols-2' : ''} gap-3">
-              ${(activeQuorumFilter === 'ALL' || activeQuorumFilter === 'A') ? `
-                <div class="p-3 bg-sky-50/60 rounded-xl border border-sky-100">
-                  <div class="text-xs font-bold text-sky-900 mb-1 flex items-center justify-between">
-                    <span>Quorum A</span>
-                    <span class="text-[10px] bg-sky-200/60 text-sky-800 px-1.5 py-0.5 rounded font-bold">${roomA}</span>
-                  </div>
-                  <div class="text-xs text-slate-700 space-y-0.5">
-                    <div><span class="text-slate-500">5-10m Thought:</span> <strong>${item.qaYouth}</strong></div>
-                    <div><span class="text-slate-500">Adult Leader:</span> <strong>${item.qaLeader}</strong></div>
-                  </div>
-                </div>
-              ` : ''}
-
-              ${(activeQuorumFilter === 'ALL' || activeQuorumFilter === 'B') ? `
-                <div class="p-3 bg-indigo-50/60 rounded-xl border border-indigo-100">
-                  <div class="text-xs font-bold text-indigo-900 mb-1 flex items-center justify-between">
-                    <span>Quorum B</span>
-                    <span class="text-[10px] bg-indigo-200/60 text-indigo-800 px-1.5 py-0.5 rounded font-bold">${roomB}</span>
-                  </div>
-                  <div class="text-xs text-slate-700 space-y-0.5">
-                    <div><span class="text-slate-500">5-10m Thought:</span> <strong>${item.qbYouth}</strong></div>
-                    <div><span class="text-slate-500">Adult Leader:</span> <strong>${item.qbLeader}</strong></div>
-                  </div>
-                </div>
-              ` : ''}
-            </div>
-          `;
-        }
-
-        card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">${item.date}</span>
-            ${specialTag}
+      if (nextTuesday) {
+        const item = document.createElement('div');
+        item.className = "p-3.5 rounded-xl border border-emerald-100 bg-emerald-50/50 space-y-1.5";
+        item.innerHTML = `
+          <div class="flex items-center justify-between font-bold text-emerald-900">
+            <span><i class="fa-solid fa-paper-plane mr-1 text-emerald-600"></i> Monday Broadcast: Tuesday Activity</span>
+            <span class="text-[10px] bg-emerald-200/60 px-2 py-0.5 rounded">${nextTuesday.date}</span>
           </div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-base">${item.topic}</h3>
-            <p class="text-xs text-slate-500 mt-0.5"><i class="fa-solid fa-bookmark text-sky-500"></i> ${item.resource}</p>
-          </div>
-          ${teachingContent}
+          <p class="text-slate-700 font-mono text-[11px] leading-relaxed bg-white p-2.5 rounded-lg border border-emerald-100 whitespace-pre-line">
+            Deacons Combined Tuesday Activity
+            Activity: ${nextTuesday.title}
+            Time: ${nextTuesday.time || '7:00 - 8:15 PM'}
+            Location: ${nextTuesday.location}
+            Wear/Bring: ${nextTuesday.bring}
+            Lead Advisor: ${nextTuesday.leader}
+            Refreshments: ${nextTuesday.treats}
+          </p>
         `;
-
-        container.appendChild(card);
-      });
-    }
-
-    function renderTuesdays() {
-      const container = document.getElementById('tuesday-cards-container');
-      container.innerHTML = '';
-
-      if (SCHEDULE_DATA.tuesdays.length === 0) {
-        container.innerHTML = `<div class="col-span-2 text-center text-slate-400 py-8">No Tuesday activities scheduled.</div>`;
-        return;
+        container.appendChild(item);
       }
-
-      SCHEDULE_DATA.tuesdays.forEach(item => {
-        const cat = String(item.category || "").toLowerCase();
-        const isFamilyWeek = cat.includes('family');
-        const card = document.createElement('div');
-        card.className = `p-5 rounded-2xl border ${isFamilyWeek ? 'bg-amber-50/60 border-amber-200' : 'bg-white border-slate-200'} shadow-sm space-y-4`;
-
-        card.innerHTML = `
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">${item.date}</span>
-            <span class="px-2.5 py-1 text-xs font-bold rounded-lg ${isFamilyWeek ? 'bg-amber-100 text-amber-800' : 'bg-emerald-100 text-emerald-800'}">
-              ${item.category || (isFamilyWeek ? 'Family Week' : 'Activity')}
-            </span>
-          </div>
-          <div>
-            <h3 class="font-bold text-slate-900 text-base">${item.title}</h3>
-            ${!isFamilyWeek ? `<p class="text-xs text-slate-500 mt-0.5"><i class="fa-regular fa-clock text-emerald-600"></i> ${item.time || '7:00 - 8:15 PM'}</p>` : ''}
-          </div>
-
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5 text-xs text-slate-700">
-            <div><strong class="text-slate-900"><i class="fa-solid fa-location-dot text-rose-500 w-4"></i> Location:</strong> ${item.location}</div>
-            <div><strong class="text-slate-900"><i class="fa-solid fa-shirt text-indigo-500 w-4"></i> Bring/Wear:</strong> ${item.bring}</div>
-            ${!isFamilyWeek ? `
-              <div class="pt-1.5 border-t border-slate-200/60 grid grid-cols-2 gap-2 text-slate-600">
-                <div><span class="text-slate-400">Lead Advisor:</span> <br><strong>${item.leader}</strong></div>
-                <div><span class="text-slate-400">Treats:</span> <br><strong>${item.treats}</strong></div>
-              </div>
-            ` : ''}
-          </div>
-        `;
-
-        container.appendChild(card);
-      });
     }
 
     function setFloatingAdvisor(room) {
@@ -709,7 +934,6 @@
 
     function openPhotos() {
       let targetUrl = SCHEDULE_DATA.photosUrl;
-
       if ((!targetUrl || targetUrl === '#' || !targetUrl.startsWith('http')) && 
           DIRECT_PHOTOS_ALBUM_URL && !DIRECT_PHOTOS_ALBUM_URL.includes("PASTE_YOUR")) {
         targetUrl = DIRECT_PHOTOS_ALBUM_URL.trim();
@@ -720,6 +944,21 @@
       } else {
         alert("Please paste your shared Google Photos album link into DIRECT_PHOTOS_ALBUM_URL in index.html, or into cell B3 of the 'Config' tab in your Google Sheet!");
       }
+    }
+
+    function openGroupMe() {
+      window.open(GROUPME_DIRECT_URL, '_blank');
+    }
+
+    function openGroupMeJoin() {
+      const joinUrl = SCHEDULE_DATA.groupmeJoinUrl || GROUPME_DIRECT_URL;
+      window.open(joinUrl, '_blank');
+    }
+
+    function openResource(type) {
+      if (type === 'permission') window.open(CAMP_PERMISSION_FORM_URL, '_blank');
+      if (type === 'packing') window.open(CAMP_PACKING_LIST_URL, '_blank');
+      if (type === 'temple') window.open(TEMPLE_SIGNUP_URL, '_blank');
     }
 
     window.onload = init;
