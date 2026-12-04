@@ -77,7 +77,7 @@
         <i class="fa-solid fa-users-rectangle"></i> Presidency Meeting
       </button>
       <button onclick="switchTab('camps')" id="tab-camps" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap">
-        <i class="fa-solid fa-campground"></i> Camps & Resources
+        <i class="fa-solid fa-folder-open"></i> Resources & Camps
       </button>
     </div>
   </header>
@@ -100,9 +100,9 @@
         </div>
       </div>
 
-      <!-- COLOR SCHEME LEGEND -->
+      <!-- SUNDAY COLOR SCHEME LEGEND -->
       <div class="p-3 bg-white rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-        <span class="font-bold text-slate-700"><i class="fa-solid fa-palette text-sky-600 mr-1"></i> Color Legend:</span>
+        <span class="font-bold text-slate-700"><i class="fa-solid fa-palette text-sky-600 mr-1"></i> Sunday Legend:</span>
         <div class="flex flex-wrap items-center gap-2">
           <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold border border-sky-200">Regular Sunday</span>
           <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-700 font-semibold border border-purple-200">5th Sunday (Bishopric)</span>
@@ -118,22 +118,24 @@
       <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-bold text-slate-900">Tuesday Combined Activities</h2>
-          <p class="text-sm text-slate-500">Combined Quorum A & B events. Note: 1st Tuesday of the month is always Family Week.</p>
+          <p class="text-sm text-slate-500">Weekly quorum activities. Follows custom color code below.</p>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-xs bg-amber-50 text-amber-700 border border-amber-200 px-3 py-1.5 rounded-lg font-medium">
+          <span class="text-xs bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg font-medium">
             <i class="fa-solid fa-house"></i> 1st Week = Family Week
           </span>
         </div>
       </div>
 
-      <!-- TUESDAY COLOR LEGEND -->
-      <div class="p-3 bg-white rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-        <span class="font-bold text-slate-700"><i class="fa-solid fa-palette text-emerald-600 mr-1"></i> Activity Legend:</span>
+      <!-- UPDATED TUESDAY COLOR LEGEND -->
+      <div class="p-3.5 bg-white rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 shadow-sm">
+        <span class="font-bold text-slate-800"><i class="fa-solid fa-palette text-slate-700 mr-1.5"></i> Activity Category Colors:</span>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold border border-emerald-200">Combined Activity</span>
-          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold border border-amber-200">Family Week (Home)</span>
-          <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 font-semibold border border-indigo-200">RSVP Required</span>
+          <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-bold border border-emerald-300">Green: Standard Activity</span>
+          <span class="px-2.5 py-1 rounded-md bg-rose-100 text-rose-800 font-bold border border-rose-300">Red: Family Week / No Activity</span>
+          <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 font-bold border border-amber-300">Yellow: Temple Activity (RSVP Req.)</span>
+          <span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 font-bold border border-sky-300">Blue: Combined Activity</span>
+          <span class="px-2.5 py-1 rounded-md bg-[#fef3c7] text-[#78350f] font-bold border border-[#d97706]">Brown: Camp</span>
         </div>
       </div>
 
@@ -328,13 +330,13 @@
       </div>
     </section>
 
-    <!-- TAB 6: CAMPS & RESOURCES -->
+    <!-- TAB 6: CAMPS & ADDITIONAL RESOURCES -->
     <section id="view-camps" class="space-y-6 hidden">
       <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
         <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
           <div>
-            <h3 class="font-bold text-slate-900 text-lg">High Adventure & Camp Resources</h3>
-            <p class="text-sm text-slate-500">Official permission slips, packing checklists, and temple baptism sign-ups.</p>
+            <h3 class="font-bold text-slate-900 text-lg">Quorum Resources & Camp Documents</h3>
+            <p class="text-sm text-slate-500">Official permission slips, packing checklists, and additional ward resources.</p>
           </div>
           <div class="text-xs bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg">
             <i class="fa-solid fa-cloud text-sky-600"></i> Hosted in Ward Google Drive
@@ -374,19 +376,19 @@
             </button>
           </div>
 
-          <!-- CARD 3: TEMPLE BAPTISMS -->
+          <!-- CARD 3: ADDITIONAL RESOURCES -->
           <div class="p-5 rounded-2xl border border-indigo-100 bg-indigo-50/50 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
               <div class="w-10 h-10 rounded-xl bg-indigo-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
-                <i class="fa-solid fa-place-of-worship"></i>
+                <i class="fa-solid fa-folder-open"></i>
               </div>
-              <h4 class="font-bold text-slate-800 text-base">Temple Baptisms Sign-up</h4>
+              <h4 class="font-bold text-slate-800 text-base">Additional Resources</h4>
               <p class="text-xs text-slate-600 leading-relaxed">
-                Check recommend expiration dates and sign up for quarterly quorum baptism slots at our assigned temple.
+                Access our shared folder for youth theme guides, duty to God charts, music, and special event schedules.
               </p>
             </div>
-            <button onclick="openResource('temple')" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition shadow">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Temple Sign-up Form
+            <button onclick="openResource('additional')" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition shadow">
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Additional Resources
             </button>
           </div>
         </div>
@@ -397,7 +399,7 @@
             <i class="fa-solid fa-circle-question text-sky-600"></i> How to update these documents:
           </div>
           <p>
-            Upload your ward's PDF or Google Doc to Google Drive, right-click &gt; <strong>Share &gt; Anyone with the link can view</strong>, and paste the link into the configuration block in <code>index.html</code> (lines 485–490).
+            Upload your ward's PDF or Google Doc/Folder to Google Drive, right-click &gt; <strong>Share &gt; Anyone with the link can view</strong>, and paste the link into the configuration block in <code>index.html</code> (lines 490–495).
           </p>
         </div>
       </div>
@@ -425,7 +427,7 @@
     // 3. Camp & Resource Links (Replace with your Google Drive / Google Form sharing links)
     const CAMP_PERMISSION_FORM_URL = "https://www.churchofjesuschrist.org/bc/content/shared/content/english/pdf/callings/young-men/10857_Activity_Permission_and_Medical_Release.pdf";
     const CAMP_PACKING_LIST_URL = "https://drive.google.com";
-    const TEMPLE_SIGNUP_URL = "https://forms.google.com";
+    const ADDITIONAL_RESOURCES_URL = "https://drive.google.com";
 
     // 4. GroupMe Web / Join Link
     const GROUPME_DIRECT_URL = "https://web.groupme.com";
@@ -664,6 +666,65 @@
       });
     }
 
+    // Helper to evaluate custom color palette for Tuesdays
+    function getTuesdayCategoryStyle(catRaw) {
+      const cat = String(catRaw || "").toLowerCase().trim();
+
+      // Red: family week / no activity
+      if (cat.includes('family') || cat.includes('no activity') || cat.includes('none') || cat.includes('cancel')) {
+        return {
+          type: 'family',
+          badgeClass: 'bg-rose-100 text-rose-800 border-rose-300',
+          cardBg: 'bg-rose-50/50 border-rose-200',
+          label: catRaw || 'Family Week (No Activity)',
+          isNoActivity: true
+        };
+      }
+
+      // Yellow: temple activity (RSVP required)
+      if (cat.includes('temple') || cat.includes('baptism')) {
+        return {
+          type: 'temple',
+          badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
+          cardBg: 'bg-amber-50/40 border-amber-200',
+          label: catRaw || 'Temple Activity (RSVP Req.)',
+          isNoActivity: false,
+          isTemple: true
+        };
+      }
+
+      // Blue: combined activity
+      if (cat.includes('combine') || cat.includes('joint') || cat.includes('presidency') || cat.includes('ward')) {
+        return {
+          type: 'combined',
+          badgeClass: 'bg-sky-100 text-sky-800 border-sky-300',
+          cardBg: 'bg-white border-sky-200',
+          label: catRaw || 'Combined Activity',
+          isNoActivity: false
+        };
+      }
+
+      // Brown: camp / high adventure
+      if (cat.includes('camp') || cat.includes('overnight') || cat.includes('hike') || cat.includes('backpack') || cat.includes('outdoor')) {
+        return {
+          type: 'camp',
+          badgeClass: 'bg-[#fef3c7] text-[#78350f] border-[#d97706]',
+          cardBg: 'bg-[#fffbeb] border-[#fde68a]',
+          label: catRaw || 'Camp / High Adventure',
+          isNoActivity: false
+        };
+      }
+
+      // Green: standard activity (default)
+      return {
+        type: 'standard',
+        badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
+        cardBg: 'bg-white border-slate-200',
+        label: catRaw || 'Standard Activity',
+        isNoActivity: false
+      };
+    }
+
     function renderTuesdays() {
       const container = document.getElementById('tuesday-cards-container');
       container.innerHTML = '';
@@ -674,14 +735,13 @@
       }
 
       SCHEDULE_DATA.tuesdays.forEach(item => {
-        const cat = String(item.category || "").toLowerCase();
-        const isFamilyWeek = cat.includes('family');
+        const styleInfo = getTuesdayCategoryStyle(item.category);
         const card = document.createElement('div');
-        card.className = `p-5 rounded-2xl border ${isFamilyWeek ? 'bg-amber-50/60 border-amber-200' : 'bg-white border-slate-200'} shadow-sm space-y-4`;
+        card.className = `p-5 rounded-2xl border ${styleInfo.cardBg} shadow-sm space-y-4`;
 
         // RSVP logic
         let rsvpButton = '';
-        if (!isFamilyWeek) {
+        if (!styleInfo.isNoActivity) {
           const rsvpLink = String(item.rsvp || "").trim();
           if (rsvpLink && rsvpLink.startsWith('http')) {
             rsvpButton = `
@@ -714,22 +774,34 @@
           }
         }
 
+        // Temple tag reminder
+        let templeBanner = '';
+        if (styleInfo.isTemple) {
+          templeBanner = `
+            <div class="px-2.5 py-1 rounded-lg bg-amber-100/80 border border-amber-300 text-amber-900 text-[11px] font-semibold flex items-center gap-1.5">
+              <i class="fa-solid fa-triangle-exclamation text-amber-700"></i> Temple Attendance: RSVP Required & Recommended in advance!
+            </div>
+          `;
+        }
+
         card.innerHTML = `
           <div class="flex items-center justify-between">
             <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">${item.date}</span>
-            <span class="px-2.5 py-1 text-xs font-bold rounded-lg ${isFamilyWeek ? 'bg-amber-100 text-amber-800 border border-amber-200' : 'bg-emerald-100 text-emerald-800 border border-emerald-200'}">
-              ${item.category || (isFamilyWeek ? 'Family Week' : 'Activity')}
+            <span class="px-2.5 py-1 text-xs font-bold rounded-lg border ${styleInfo.badgeClass}">
+              ${styleInfo.label}
             </span>
           </div>
           <div>
             <h3 class="font-bold text-slate-900 text-base">${item.title}</h3>
-            ${!isFamilyWeek ? `<p class="text-xs text-slate-500 mt-0.5"><i class="fa-regular fa-clock text-emerald-600"></i> ${item.time || '7:00 - 8:15 PM'}</p>` : ''}
+            ${!styleInfo.isNoActivity ? `<p class="text-xs text-slate-500 mt-0.5"><i class="fa-regular fa-clock text-emerald-600"></i> ${item.time || '7:00 - 8:15 PM'}</p>` : ''}
           </div>
 
-          <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-100 space-y-1.5 text-xs text-slate-700">
+          ${templeBanner}
+
+          <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-100 space-y-1.5 text-xs text-slate-700">
             <div><strong class="text-slate-900"><i class="fa-solid fa-location-dot text-rose-500 w-4"></i> Location:</strong> ${item.location}</div>
             <div><strong class="text-slate-900"><i class="fa-solid fa-shirt text-indigo-500 w-4"></i> Bring/Wear:</strong> ${item.bring}</div>
-            ${!isFamilyWeek ? `
+            ${!styleInfo.isNoActivity ? `
               <div class="pt-1.5 border-t border-slate-200/60 grid grid-cols-2 gap-2 text-slate-600">
                 <div><span class="text-slate-400">Lead Advisor:</span> <br><strong>${item.leader}</strong></div>
                 <div><span class="text-slate-400">Treats:</span> <br><strong>${item.treats}</strong></div>
@@ -958,7 +1030,7 @@
     function openResource(type) {
       if (type === 'permission') window.open(CAMP_PERMISSION_FORM_URL, '_blank');
       if (type === 'packing') window.open(CAMP_PACKING_LIST_URL, '_blank');
-      if (type === 'temple') window.open(TEMPLE_SIGNUP_URL, '_blank');
+      if (type === 'additional') window.open(ADDITIONAL_RESOURCES_URL, '_blank');
     }
 
     window.onload = init;
