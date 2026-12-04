@@ -4,10 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Deacons Quorum Central | Hub</title>
+  
+  <!-- PWA Metadata -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#082f49">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Deacons Hub">
+
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           colors: {
@@ -26,7 +35,7 @@
     }
   </script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans min-h-screen flex flex-col">
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 font-sans min-h-screen flex flex-col transition-colors duration-200">
 
   <!-- TOP HEADER -->
   <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-slate-900 text-white shadow-lg sticky top-0 z-50">
@@ -49,6 +58,11 @@
       </div>
 
       <div class="flex items-center space-x-2 text-xs">
+        <!-- DARK MODE TOGGLE BUTTON -->
+        <button onclick="toggleDarkMode()" id="dark-toggle-btn" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center transition" title="Toggle Dark/Light Mode">
+          <i class="fa-solid fa-moon" id="dark-icon"></i>
+        </button>
+
         <span id="two-deep-badge" class="px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-medium flex items-center gap-1.5">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
           Floating Advisor: <strong id="floating-room">Quorum A Room</strong>
@@ -86,27 +100,27 @@
 
     <!-- TAB 1: SUNDAY LESSONS -->
     <section id="view-sunday" class="space-y-6">
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">Sunday Teaching Rotations</h2>
-          <p class="text-sm text-slate-500">Co-teaching model: 1 boy (5–10 min spiritual thought) + 1 adult advisor (remainder)</p>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">Sunday Teaching Rotations</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Co-teaching model: 1 boy (5–10 min spiritual thought) + 1 adult advisor (remainder)</p>
         </div>
         <div class="flex items-center gap-3">
-          <div class="flex bg-slate-100 p-1 rounded-xl text-sm font-semibold">
-            <button onclick="toggleQuorum('A')" id="btn-qa" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Quorum A</button>
-            <button onclick="toggleQuorum('B')" id="btn-qb" class="px-3.5 py-1.5 rounded-lg text-slate-600 hover:text-slate-900 transition">Quorum B</button>
-            <button onclick="toggleQuorum('ALL')" id="btn-all" class="px-3.5 py-1.5 rounded-lg bg-white shadow-sm text-brand-700 font-bold transition">Side-by-Side</button>
+          <div class="flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl text-sm font-semibold">
+            <button onclick="toggleQuorum('A')" id="btn-qa" class="px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">Quorum A</button>
+            <button onclick="toggleQuorum('B')" id="btn-qb" class="px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900 transition">Quorum B</button>
+            <button onclick="toggleQuorum('ALL')" id="btn-all" class="px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-brand-700 dark:text-sky-300 font-bold transition">Side-by-Side</button>
           </div>
         </div>
       </div>
 
       <!-- SUNDAY COLOR SCHEME LEGEND -->
-      <div class="p-3 bg-white rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
-        <span class="font-bold text-slate-700"><i class="fa-solid fa-palette text-sky-600 mr-1"></i> Sunday Legend:</span>
+      <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
+        <span class="font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-palette text-sky-600 mr-1"></i> Sunday Legend:</span>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 font-semibold border border-sky-200">Regular Sunday</span>
-          <span class="px-2 py-0.5 rounded bg-purple-100 text-purple-700 font-semibold border border-purple-200">5th Sunday (Bishopric)</span>
-          <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 font-semibold border border-amber-200">Conference Weekend</span>
+          <span class="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-semibold border border-sky-200 dark:border-sky-800">Regular Sunday</span>
+          <span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-semibold border border-purple-200 dark:border-purple-800">5th Sunday (Bishopric)</span>
+          <span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-semibold border border-amber-200 dark:border-amber-800">Conference Weekend</span>
         </div>
       </div>
 
@@ -115,27 +129,27 @@
 
     <!-- TAB 2: TUESDAY ACTIVITIES -->
     <section id="view-tuesday" class="space-y-6 hidden">
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">Tuesday Combined Activities</h2>
-          <p class="text-sm text-slate-500">Weekly quorum activities. Follows custom color code below.</p>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">Tuesday Combined Activities</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Weekly quorum activities. Follows custom color code below.</p>
         </div>
         <div class="flex items-center gap-2">
-          <span class="text-xs bg-rose-50 text-rose-700 border border-rose-200 px-3 py-1.5 rounded-lg font-medium">
+          <span class="text-xs bg-rose-50 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-900 px-3 py-1.5 rounded-lg font-medium">
             <i class="fa-solid fa-house"></i> 1st Week = Family Week
           </span>
         </div>
       </div>
 
       <!-- TUESDAY COLOR LEGEND -->
-      <div class="p-3.5 bg-white rounded-xl border border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 shadow-sm">
-        <span class="font-bold text-slate-800"><i class="fa-solid fa-palette text-slate-700 mr-1.5"></i> Activity Category Colors:</span>
+      <div class="p-3.5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300 shadow-sm">
+        <span class="font-bold text-slate-800 dark:text-slate-200"><i class="fa-solid fa-palette text-slate-700 dark:text-slate-400 mr-1.5"></i> Activity Category Colors:</span>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2.5 py-1 rounded-md bg-emerald-100 text-emerald-800 font-bold border border-emerald-300">Green:  Activity</span>
-          <span class="px-2.5 py-1 rounded-md bg-rose-100 text-rose-800 font-bold border border-rose-300">Red: Family Week / No Activity</span>
-          <span class="px-2.5 py-1 rounded-md bg-amber-100 text-amber-900 font-bold border border-amber-300">Yellow: Temple Activity (RSVP)</span>
-          <span class="px-2.5 py-1 rounded-md bg-sky-100 text-sky-800 font-bold border border-sky-300">Blue: Combined Activity</span>
-          <span class="px-2.5 py-1 rounded-md bg-slate-900 text-slate-100 font-bold border border-slate-700">Charcoal/Black: Camp</span>
+          <span class="px-2.5 py-1 rounded-md bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 font-bold border border-emerald-300 dark:border-emerald-800">Green: Standard</span>
+          <span class="px-2.5 py-1 rounded-md bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 font-bold border border-rose-300 dark:border-rose-800">Red: Family Week</span>
+          <span class="px-2.5 py-1 rounded-md bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 font-bold border border-amber-300 dark:border-amber-800">Yellow: Temple (RSVP Req.)</span>
+          <span class="px-2.5 py-1 rounded-md bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-bold border border-sky-300 dark:border-sky-800">Blue: Combined</span>
+          <span class="px-2.5 py-1 rounded-md bg-slate-900 dark:bg-black text-slate-100 font-bold border border-slate-700">Charcoal: Camp</span>
         </div>
       </div>
 
@@ -144,19 +158,19 @@
 
     <!-- TAB 3: ROSTERS & DIRECTORY -->
     <section id="view-roster" class="space-y-6 hidden">
-      <div class="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 flex items-center justify-between">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-center justify-between">
         <div>
-          <h2 class="text-lg font-bold text-slate-900">Quorum Members & Leadership Directory</h2>
-          <p class="text-sm text-slate-500">Includes member profile photos, presidency callings, and 1-click contact actions.</p>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">Quorum Members & Leadership Directory</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Includes member profile photos, presidency callings, and 1-click contact actions.</p>
         </div>
-        <button onclick="init()" class="px-3 py-1.5 text-xs bg-sky-50 text-sky-700 hover:bg-sky-100 rounded-lg font-semibold border border-sky-200 transition">
-          <i class="fa-solid fa-arrows-rotate"></i> Refresh Roster
+        <button onclick="init(true)" class="px-3 py-1.5 text-xs bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 hover:bg-sky-100 rounded-lg font-semibold border border-sky-200 dark:border-sky-800 transition">
+          <i class="fa-solid fa-arrows-rotate"></i> Force Sync
         </button>
       </div>
 
       <!-- ADVISORS CARDS -->
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-        <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+        <h3 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
           <i class="fa-solid fa-user-tie text-sky-600"></i> Adult Advisors & Leadership
         </h3>
         <div id="leaders-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
@@ -165,29 +179,29 @@
       <!-- QUORUM A & B YOUTH CARDS -->
       <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
         <!-- QUORUM A -->
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
-              <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <h3 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full bg-sky-500"></span> Quorum A Youth
               </h3>
-              <div class="text-xs text-sky-700 font-semibold mt-0.5" id="roster-qa-room">Meeting Room: Room 104</div>
+              <div class="text-xs text-sky-700 dark:text-sky-400 font-semibold mt-0.5" id="roster-qa-room">Meeting Room: Room 104</div>
             </div>
-            <span id="qa-count-badge" class="px-2 py-0.5 rounded text-xs bg-sky-100 text-sky-800 font-bold">0 Boys</span>
+            <span id="qa-count-badge" class="px-2 py-0.5 rounded text-xs bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-bold">0 Boys</span>
           </div>
           <div id="quorum-a-container" class="space-y-2.5 text-sm"></div>
         </div>
 
         <!-- QUORUM B -->
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
-              <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+              <h3 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full bg-indigo-500"></span> Quorum B Youth
               </h3>
-              <div class="text-xs text-indigo-700 font-semibold mt-0.5" id="roster-qb-room">Meeting Room: Room 108</div>
+              <div class="text-xs text-indigo-700 dark:text-indigo-400 font-semibold mt-0.5" id="roster-qb-room">Meeting Room: Room 108</div>
             </div>
-            <span id="qb-count-badge" class="px-2 py-0.5 rounded text-xs bg-indigo-100 text-indigo-800 font-bold">0 Boys</span>
+            <span id="qb-count-badge" class="px-2 py-0.5 rounded text-xs bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-bold">0 Boys</span>
           </div>
           <div id="quorum-b-container" class="space-y-2.5 text-sm"></div>
         </div>
@@ -196,13 +210,13 @@
 
     <!-- TAB 4: GROUPME HUB & ANNOUNCEMENTS FEED -->
     <section id="view-groupme" class="space-y-6 hidden">
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4">
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4">
           <div>
-            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+            <h2 class="text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2">
               <i class="fa-solid fa-comments text-sky-600"></i> Quorum GroupMe Channel & Updates
             </h2>
-            <p class="text-sm text-slate-500">Official ward channel for parent updates, teaching reminders, and activity logistics.</p>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Official ward channel for parent updates, teaching reminders, and activity logistics.</p>
           </div>
           <button onclick="openGroupMe()" class="px-4 py-2 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-xs flex items-center gap-2 shadow transition">
             <i class="fa-solid fa-arrow-up-right-from-square"></i> Open GroupMe Chat
@@ -210,39 +224,39 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6 pt-2">
-          <div class="p-4 rounded-xl bg-sky-50 border border-sky-100 space-y-2">
-            <div class="text-xs font-bold text-sky-900 uppercase tracking-wider flex items-center gap-1.5">
+          <div class="p-4 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-100 dark:border-sky-900 space-y-2">
+            <div class="text-xs font-bold text-sky-900 dark:text-sky-300 uppercase tracking-wider flex items-center gap-1.5">
               <i class="fa-solid fa-bell"></i> Automated Reminders
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               Our bot automatically posts <strong>Sunday Teaching Reminders</strong> on Thursday mornings (9:00 AM) and <strong>Tuesday Activity Details</strong> on Monday afternoons (2:00 PM).
             </p>
           </div>
 
-          <div class="p-4 rounded-xl bg-emerald-50 border border-emerald-100 space-y-2">
-            <div class="text-xs font-bold text-emerald-900 uppercase tracking-wider flex items-center gap-1.5">
+          <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-100 dark:border-emerald-900 space-y-2">
+            <div class="text-xs font-bold text-emerald-900 dark:text-emerald-300 uppercase tracking-wider flex items-center gap-1.5">
               <i class="fa-solid fa-shield-halved"></i> Privacy Notice
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               To protect youth privacy, GroupMe strictly blocks third-party website embedding. Tapping the button launches GroupMe securely in your phone app or browser.
             </p>
           </div>
 
-          <div class="p-4 rounded-xl bg-purple-50 border border-purple-100 space-y-2">
-            <div class="text-xs font-bold text-purple-900 uppercase tracking-wider flex items-center gap-1.5">
+          <div class="p-4 rounded-xl bg-purple-50 dark:bg-purple-950/40 border border-purple-100 dark:border-purple-900 space-y-2">
+            <div class="text-xs font-bold text-purple-900 dark:text-purple-300 uppercase tracking-wider flex items-center gap-1.5">
               <i class="fa-solid fa-user-plus"></i> Join the Group
             </div>
-            <p class="text-xs text-slate-600 leading-relaxed">
+            <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
               New parents or advisors can click below to join the chat directly using our official ward invite link.
             </p>
-            <button onclick="openGroupMeJoin()" class="mt-1 text-xs font-bold text-purple-700 hover:text-purple-900 underline block">
+            <button onclick="openGroupMeJoin()" class="mt-1 text-xs font-bold text-purple-700 dark:text-purple-400 hover:underline block">
               Join GroupMe Channel &rarr;
             </button>
           </div>
         </div>
 
-        <div class="border-t border-slate-100 pt-4">
-          <h3 class="font-bold text-slate-800 text-sm mb-3">Recent Scheduled Broadcasts (Preview)</h3>
+        <div class="border-t border-slate-100 dark:border-slate-800 pt-4">
+          <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm mb-3">Recent Scheduled Broadcasts (Preview)</h3>
           <div id="groupme-preview-feed" class="space-y-3 text-xs"></div>
         </div>
       </div>
@@ -251,41 +265,41 @@
     <!-- TAB 5: PRESIDENCY PORTAL -->
     <section id="view-presidency" class="space-y-6 hidden">
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-5">
-          <div class="border-b border-slate-100 pb-3">
-            <h3 class="font-bold text-slate-900 text-base flex items-center gap-2">
+        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-5">
+          <div class="border-b border-slate-100 dark:border-slate-800 pb-3">
+            <h3 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
               <i class="fa-solid fa-user-shield text-sky-600"></i> Two-Deep Availability
             </h3>
-            <p class="text-xs text-slate-500 mt-1">If an advisor is traveling, route the floating advisor to that room.</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">If an advisor is traveling, route the floating advisor to that room.</p>
           </div>
 
           <div class="space-y-3">
-            <label class="text-xs font-semibold text-slate-600 uppercase tracking-wider">Assign Floating Advisor This Week:</label>
+            <label class="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Assign Floating Advisor This Week:</label>
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="setFloatingAdvisor('Quorum A Room')" id="opt-qa" class="py-2.5 px-3 border-2 border-brand-500 bg-brand-50 text-brand-800 rounded-xl text-xs font-bold text-center">
+              <button onclick="setFloatingAdvisor('Quorum A Room')" id="opt-qa" class="py-2.5 px-3 border-2 border-brand-500 bg-brand-50 dark:bg-brand-950 text-brand-800 dark:text-sky-300 rounded-xl text-xs font-bold text-center">
                 Quorum A Room
               </button>
-              <button onclick="setFloatingAdvisor('Quorum B Room')" id="opt-qb" class="py-2.5 px-3 border border-slate-200 bg-white text-slate-700 rounded-xl text-xs font-medium text-center hover:bg-slate-50">
+              <button onclick="setFloatingAdvisor('Quorum B Room')" id="opt-qb" class="py-2.5 px-3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-medium text-center">
                 Quorum B Room
               </button>
             </div>
           </div>
 
-          <div id="live-advisor-summary" class="p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1">
-            <div class="font-bold text-slate-700">Advisor Staffing:</div>
+          <div id="live-advisor-summary" class="p-3.5 bg-slate-50 dark:bg-slate-800/60 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 space-y-1">
+            <div class="font-bold text-slate-700 dark:text-slate-200">Advisor Staffing:</div>
             <div id="summary-qa">&bull; Quorum A: Loading...</div>
             <div id="summary-qb">&bull; Quorum B: Loading...</div>
             <div id="summary-float">&bull; Floating: Loading...</div>
           </div>
         </div>
 
-        <div class="lg:col-span-2 bg-white p-6 rounded-2xl shadow-sm border border-slate-200 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="lg:col-span-2 bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
-              <h3 class="font-bold text-slate-900 text-base">Quorum Presidency Agenda Template</h3>
-              <p class="text-xs text-slate-500">Filled by Quorum Secretaries during monthly/presidency council</p>
+              <h3 class="font-bold text-slate-900 dark:text-white text-base">Quorum Presidency Agenda Template</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Filled by Quorum Secretaries during monthly/presidency council</p>
             </div>
-            <button onclick="window.print()" class="px-3 py-1.5 text-xs bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg font-medium transition">
+            <button onclick="window.print()" class="px-3 py-1.5 text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 rounded-lg font-medium transition">
               <i class="fa-solid fa-print"></i> Print Agenda
             </button>
           </div>
@@ -293,37 +307,37 @@
           <div class="space-y-4 text-sm">
             <div class="grid grid-cols-2 gap-4">
               <div>
-                <label class="text-xs font-semibold text-slate-600">Presidency:</label>
-                <select class="w-full mt-1 border border-slate-300 rounded-lg p-2 text-sm bg-slate-50">
+                <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">Presidency:</label>
+                <select class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
                   <option>Combined Presidency Meeting</option>
                   <option>Quorum A Presidency</option>
                   <option>Quorum B Presidency</option>
                 </select>
               </div>
               <div>
-                <label class="text-xs font-semibold text-slate-600">Date:</label>
-                <input type="date" class="w-full mt-1 border border-slate-300 rounded-lg p-2 text-sm" value="2027-01-10">
+                <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">Date:</label>
+                <input type="date" class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100" value="2027-01-10">
               </div>
             </div>
 
             <div>
-              <label class="text-xs font-semibold text-slate-600">1. Spiritual Thought & Prayer (Boy Assigned):</label>
-              <input type="text" placeholder="Name and Scripture reference..." class="w-full mt-1 border border-slate-300 rounded-lg p-2 text-sm">
+              <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">1. Spiritual Thought & Prayer (Boy Assigned):</label>
+              <input type="text" placeholder="Name and Scripture reference..." class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
             </div>
 
             <div>
-              <label class="text-xs font-semibold text-slate-600">2. Ministering & Fellowshipping Needs:</label>
-              <textarea rows="2" placeholder="Notes on boys who missed recent activities or have birthdays..." class="w-full mt-1 border border-slate-300 rounded-lg p-2 text-sm"></textarea>
+              <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">2. Ministering & Fellowshipping Needs:</label>
+              <textarea rows="2" placeholder="Notes on boys who missed recent activities or have birthdays..." class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"></textarea>
             </div>
 
             <div>
-              <label class="text-xs font-semibold text-slate-600">3. Upcoming Tuesday Activities Planning (Next 4 Weeks):</label>
-              <textarea rows="3" placeholder="Assign activity leads, locations, permissions needed..." class="w-full mt-1 border border-slate-300 rounded-lg p-2 text-sm"></textarea>
+              <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">3. Upcoming Tuesday Activities Planning (Next 4 Weeks):</label>
+              <textarea rows="3" placeholder="Assign activity leads, locations, permissions needed..." class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"></textarea>
             </div>
 
             <div>
-              <label class="text-xs font-semibold text-slate-600">4. Action Items & Assignments:</label>
-              <input type="text" placeholder="Secretary notes assignments here..." class="w-full mt-1 border border-slate-300 rounded-lg p-2 text-sm">
+              <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">4. Action Items & Assignments:</label>
+              <input type="text" placeholder="Secretary notes assignments here..." class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
             </div>
           </div>
         </div>
@@ -332,26 +346,26 @@
 
     <!-- TAB 6: CAMPS & ADDITIONAL RESOURCES -->
     <section id="view-camps" class="space-y-6 hidden">
-      <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
-        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 pb-4 mb-6">
+      <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800 pb-4 mb-6">
           <div>
-            <h3 class="font-bold text-slate-900 text-lg">Quorum Resources & Camp Documents</h3>
-            <p class="text-sm text-slate-500">Official permission slips, packing checklists, and additional ward resources.</p>
+            <h3 class="font-bold text-slate-900 dark:text-white text-lg">Quorum Resources & Camp Documents</h3>
+            <p class="text-sm text-slate-500 dark:text-slate-400">Official permission slips, packing checklists, and additional ward resources.</p>
           </div>
-          <div class="text-xs bg-slate-100 text-slate-600 px-3 py-1.5 rounded-lg">
+          <div class="text-xs bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 px-3 py-1.5 rounded-lg">
             <i class="fa-solid fa-cloud text-sky-600"></i> Hosted in Ward Google Drive
           </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
           <!-- CARD 1: PERMISSION FORM -->
-          <div class="p-5 rounded-2xl border border-sky-100 bg-sky-50/50 flex flex-col justify-between space-y-4">
+          <div class="p-5 rounded-2xl border border-sky-100 dark:border-sky-900 bg-sky-50/50 dark:bg-sky-950/20 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
               <div class="w-10 h-10 rounded-xl bg-sky-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
                 <i class="fa-solid fa-file-shield"></i>
               </div>
-              <h4 class="font-bold text-slate-800 text-base">Activity Permission Form</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">
+              <h4 class="font-bold text-slate-800 dark:text-white text-base">Activity Permission Form</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 Standard Church Activity & Medical Permission Form required for all overnights, camps, and out-of-boundary events.
               </p>
             </div>
@@ -361,13 +375,13 @@
           </div>
 
           <!-- CARD 2: PACKING CHECKLIST -->
-          <div class="p-5 rounded-2xl border border-emerald-100 bg-emerald-50/50 flex flex-col justify-between space-y-4">
+          <div class="p-5 rounded-2xl border border-emerald-100 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/20 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
               <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
                 <i class="fa-solid fa-person-hiking"></i>
               </div>
-              <h4 class="font-bold text-slate-800 text-base">Camp Packing Checklist</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">
+              <h4 class="font-bold text-slate-800 dark:text-white text-base">Camp Packing Checklist</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 Essential 10 camping items, sleeping bags, mess kits, warm layers, and hydration gear for high-adventure campouts.
               </p>
             </div>
@@ -377,13 +391,13 @@
           </div>
 
           <!-- CARD 3: ADDITIONAL RESOURCES -->
-          <div class="p-5 rounded-2xl border border-indigo-100 bg-indigo-50/50 flex flex-col justify-between space-y-4">
+          <div class="p-5 rounded-2xl border border-indigo-100 dark:border-indigo-900 bg-indigo-50/50 dark:bg-indigo-950/20 flex flex-col justify-between space-y-4">
             <div class="space-y-2">
               <div class="w-10 h-10 rounded-xl bg-indigo-500 text-white flex items-center justify-center font-bold text-lg shadow-sm">
                 <i class="fa-solid fa-folder-open"></i>
               </div>
-              <h4 class="font-bold text-slate-800 text-base">Additional Resources</h4>
-              <p class="text-xs text-slate-600 leading-relaxed">
+              <h4 class="font-bold text-slate-800 dark:text-white text-base">Additional Resources</h4>
+              <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed">
                 Access our shared folder for youth theme guides, duty to God charts, music, and special event schedules.
               </p>
             </div>
@@ -394,19 +408,19 @@
         </div>
 
         <!-- HOW TO UPDATE RESOURCES -->
-        <div class="mt-8 p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600 space-y-1.5">
-          <div class="font-bold text-slate-800 flex items-center gap-1.5">
+        <div class="mt-8 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 space-y-1.5">
+          <div class="font-bold text-slate-800 dark:text-slate-200 flex items-center gap-1.5">
             <i class="fa-solid fa-circle-question text-sky-600"></i> How to update these documents:
           </div>
           <p>
-            Upload your ward's PDF or Google Doc/Folder to Google Drive, right-click &gt; <strong>Share &gt; Anyone with the link can view</strong>, and paste the link into the configuration block in <code>index.html</code> (lines 490–495).
+            Upload your ward's PDF or Google Doc/Folder to Google Drive, right-click &gt; <strong>Share &gt; Anyone with the link can view</strong>, and paste the link into the configuration block in <code>index.html</code>.
           </p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="bg-white border-t border-slate-200 py-6 text-center text-xs text-slate-500">
+  <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
     <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-3">
       <div>Deacons Quorum Communication Hub &bull; Automatic Sync with Google Sheets</div>
       <div>Reminders dispatched weekly via GroupMe Webhook Automation</div>
@@ -422,7 +436,7 @@
     const DIRECT_PHOTOS_ALBUM_URL = "https://photos.google.com/share/AF1QipPg38Rm08zKwOynqAX4hRX2C-2dWHpqP_vLZbPL3Nl_EFTb1_R73ytDMLq6ptbdTA?key=US05LTlMSzNOdkdUVGZzVTNENGpRQXBIdDQ0N1dB";
 
     // 2. Google Apps Script Web App Deployment URL (ending in /exec)
-    const APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxS4IW7y9WwGss4XYwp1gZ3kS0bbuCqsZu59lkwIdG6RgHkHx0ZfO45zMu5WRf3wOE/exec";
+    const APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyU0Z1yCXf8yZoqhCZ37QdEYfBWvfyjhVIotd59_od3oj-OhQCpGNOsx1HoCzMf8EWu/exec";
 
     // 3. Camp & Resource Links (Replace with your Google Drive / Google Form sharing links)
     const CAMP_PERMISSION_FORM_URL = "https://www.churchofjesuschrist.org/bc/content/shared/content/english/pdf/callings/young-men/10857_Activity_Permission_and_Medical_Release.pdf";
@@ -448,12 +462,44 @@
 
     let activeQuorumFilter = 'ALL';
 
+    // Dark Mode Controller
+    function initDarkMode() {
+      const saved = localStorage.getItem('dq_dark_mode');
+      const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      if (saved === 'dark' || (!saved && prefersDark)) {
+        document.documentElement.classList.add('dark');
+        updateDarkIcon(true);
+      } else {
+        document.documentElement.classList.remove('dark');
+        updateDarkIcon(false);
+      }
+    }
+
+    function toggleDarkMode() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem('dq_dark_mode', isDark ? 'dark' : 'light');
+      updateDarkIcon(isDark);
+    }
+
+    function updateDarkIcon(isDark) {
+      const icon = document.getElementById('dark-icon');
+      if (icon) {
+        icon.className = isDark ? "fa-solid fa-sun text-amber-300" : "fa-solid fa-moon text-slate-200";
+      }
+    }
+
+    // PWA Service Worker Registration
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration skipped:', err));
+      });
+    }
+
     function cleanPhone(raw) {
       if (!raw) return '';
       return String(raw).trim().replace(/[^0-9+]/g, '');
     }
 
-    // Resolves Google Drive share links, uc?export links, or raw links into working thumbnail image endpoints
     function formatPhotoUrl(rawUrl) {
       if (!rawUrl) return '';
       let u = String(rawUrl).trim();
@@ -466,7 +512,6 @@
       return u;
     }
 
-    // Generates a 2-letter monogram for avatar fallbacks
     function getInitials(name) {
       if (!name) return 'DQ';
       const parts = name.trim().split(/\s+/);
@@ -474,7 +519,6 @@
       return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
     }
 
-    // Renders either a clean circle photo or a fallback monogram avatar
     function renderAvatar(photoUrl, name, sizeClass = "w-10 h-10 text-sm") {
       const initials = getInitials(name);
       const cleanUrl = formatPhotoUrl(photoUrl);
@@ -483,7 +527,7 @@
         return `
           <div class="${sizeClass} rounded-full relative flex-shrink-0 flex items-center justify-center">
             <img src="${cleanUrl}" alt="${name}" 
-                 class="${sizeClass} rounded-full object-cover border-2 border-slate-200 shadow-xs flex-shrink-0"
+                 class="${sizeClass} rounded-full object-cover border-2 border-slate-200 dark:border-slate-700 shadow-xs flex-shrink-0"
                  referrerpolicy="no-referrer"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
             <div class="${sizeClass} rounded-full bg-gradient-to-tr from-brand-600 to-sky-400 text-white font-bold items-center justify-center shadow-xs flex-shrink-0" style="display:none;">
@@ -499,16 +543,96 @@
       `;
     }
 
-    async function init() {
+    // Dynamic Google Calendar URL generator
+    function generateGoogleCalUrl(item) {
+      const title = encodeURIComponent(`Deacons: ${item.title}`);
+      const location = encodeURIComponent(item.location || 'Church Building');
+      const details = encodeURIComponent(
+        `Activity: ${item.title}\n` +
+        `Time: ${item.time || '7:00 - 8:15 PM'}\n` +
+        `Location: ${item.location}\n` +
+        `Wear/Bring: ${item.bring}\n` +
+        `Lead Advisor: ${item.leader}\n` +
+        `Refreshments: ${item.treats}`
+      );
+
+      let startIso = "";
+      let endIso = "";
+
+      try {
+        const d = new Date(item.date);
+        if (!isNaN(d.getTime())) {
+          const y = d.getFullYear();
+          const m = String(d.getMonth() + 1).padStart(2, '0');
+          const day = String(d.getDate()).padStart(2, '0');
+          startIso = `${y}${m}${day}T190000`;
+          endIso = `${y}${m}${day}T201500`;
+        }
+      } catch (e) {}
+
+      const datesParam = startIso ? `&dates=${startIso}/${endIso}` : '';
+      return `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&location=${location}&details=${details}${datesParam}`;
+    }
+
+    // Skeleton loaders while fetching data
+    function renderSkeletons() {
+      const sunContainer = document.getElementById('sunday-cards-container');
+      const tuesContainer = document.getElementById('tuesday-cards-container');
+      const leadContainer = document.getElementById('leaders-container');
+
+      if (sunContainer) {
+        sunContainer.innerHTML = Array(4).fill(0).map(() => `
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm animate-pulse space-y-3">
+            <div class="flex justify-between items-center">
+              <div class="h-3 w-20 bg-slate-200 dark:bg-slate-800 rounded"></div>
+              <div class="h-4 w-16 bg-slate-200 dark:bg-slate-800 rounded"></div>
+            </div>
+            <div class="h-5 w-3/4 bg-slate-200 dark:bg-slate-800 rounded"></div>
+            <div class="h-16 w-full bg-slate-100 dark:bg-slate-800/60 rounded-xl"></div>
+          </div>
+        `).join('');
+      }
+
+      if (tuesContainer) {
+        tuesContainer.innerHTML = Array(4).fill(0).map(() => `
+          <div class="p-5 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm animate-pulse space-y-3">
+            <div class="flex justify-between items-center">
+              <div class="h-3 w-24 bg-slate-200 dark:bg-slate-800 rounded"></div>
+              <div class="h-4 w-20 bg-slate-200 dark:bg-slate-800 rounded"></div>
+            </div>
+            <div class="h-5 w-1/2 bg-slate-200 dark:bg-slate-800 rounded"></div>
+            <div class="h-20 w-full bg-slate-100 dark:bg-slate-800/60 rounded-xl"></div>
+          </div>
+        `).join('');
+      }
+
+      if (leadContainer) {
+        leadContainer.innerHTML = Array(3).fill(0).map(() => `
+          <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900 animate-pulse flex items-center space-x-3">
+            <div class="w-10 h-10 rounded-full bg-slate-200 dark:bg-slate-800"></div>
+            <div class="space-y-1.5 flex-1">
+              <div class="h-3.5 w-24 bg-slate-200 dark:bg-slate-800 rounded"></div>
+              <div class="h-2.5 w-16 bg-slate-200 dark:bg-slate-800 rounded"></div>
+            </div>
+          </div>
+        `).join('');
+      }
+    }
+
+    async function init(forceBypass = false) {
+      initDarkMode();
+
       if (DIRECT_PHOTOS_ALBUM_URL && !DIRECT_PHOTOS_ALBUM_URL.includes("PASTE_YOUR")) {
         SCHEDULE_DATA.photosUrl = DIRECT_PHOTOS_ALBUM_URL.trim();
       }
 
       renderRooms();
+      renderSkeletons();
 
       if (APPS_SCRIPT_WEBAPP_URL && !APPS_SCRIPT_WEBAPP_URL.includes("PASTE_YOUR")) {
         try {
-          const fetchUrl = APPS_SCRIPT_WEBAPP_URL + (APPS_SCRIPT_WEBAPP_URL.includes("?") ? "&" : "?") + "t=" + new Date().getTime();
+          const cacheBuster = forceBypass ? "&nocache=1" : "";
+          const fetchUrl = APPS_SCRIPT_WEBAPP_URL + (APPS_SCRIPT_WEBAPP_URL.includes("?") ? "&" : "?") + "t=" + new Date().getTime() + cacheBuster;
           const response = await fetch(fetchUrl);
           if (!response.ok) throw new Error("HTTP error: " + response.status);
           const liveData = await response.json();
@@ -531,7 +655,7 @@
 
           const statusPill = document.getElementById('sync-status');
           statusPill.className = "px-2 py-0.5 rounded text-[10px] bg-emerald-500/30 text-emerald-200 border border-emerald-400/30";
-          statusPill.innerHTML = '<i class="fa-solid fa-check"></i> Live Synced';
+          statusPill.innerHTML = '<i class="fa-solid fa-check"></i> Fast Cached';
         } catch (err) {
           console.warn("Could not load live Google Sheet data:", err);
           const statusPill = document.getElementById('sync-status');
@@ -593,15 +717,15 @@
       ['qa', 'qb', 'all'].forEach(id => {
         const btn = document.getElementById(`btn-${id}`);
         if (btn) {
-          btn.classList.remove('bg-white', 'shadow-sm', 'text-brand-700', 'font-bold');
-          btn.classList.add('text-slate-600');
+          btn.classList.remove('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-brand-700', 'dark:text-sky-300', 'font-bold');
+          btn.classList.add('text-slate-600', 'dark:text-slate-300');
         }
       });
 
       const activeBtn = document.getElementById(`btn-${filter.toLowerCase()}`);
       if (activeBtn) {
-        activeBtn.classList.add('bg-white', 'shadow-sm', 'text-brand-700', 'font-bold');
-        activeBtn.classList.remove('text-slate-600');
+        activeBtn.classList.add('bg-white', 'dark:bg-slate-700', 'shadow-sm', 'text-brand-700', 'dark:text-sky-300', 'font-bold');
+        activeBtn.classList.remove('text-slate-600', 'dark:text-slate-300');
       }
 
       renderSundays();
@@ -622,15 +746,15 @@
       SCHEDULE_DATA.sundays.forEach(item => {
         const isSpecial = item.type !== 'Regular';
         const card = document.createElement('div');
-        card.className = `p-5 rounded-2xl border ${isSpecial ? 'bg-amber-50/50 border-amber-200' : 'bg-white border-slate-200'} shadow-sm space-y-4`;
+        card.className = `p-5 rounded-2xl border ${isSpecial ? 'bg-amber-50/50 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900' : 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800'} shadow-sm space-y-4`;
 
         let specialTag = '';
         if (item.type === '5th Sunday') {
-          specialTag = `<span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-purple-100 text-purple-700 border border-purple-200">5th Sunday (Bishopric)</span>`;
+          specialTag = `<span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800">5th Sunday (Bishopric)</span>`;
         } else if (item.type.includes('Conference')) {
-          specialTag = `<span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-amber-100 text-amber-800 border border-amber-200">Conference Weekend</span>`;
+          specialTag = `<span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800">Conference Weekend</span>`;
         } else {
-          specialTag = `<span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-sky-100 text-sky-800 border border-sky-200">Regular Sunday</span>`;
+          specialTag = `<span class="px-2.5 py-1 text-xs font-bold rounded-lg bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border border-sky-200 dark:border-sky-800">Regular Sunday</span>`;
         }
 
         // Clickable resource parser
@@ -643,14 +767,14 @@
           const label = resStr.replace(directUrl, '').trim() || 'Open Lesson Material';
           resourceSnippet = `
             <div class="mt-2">
-              <a href="${directUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-sky-50 text-sky-700 hover:bg-sky-100 border border-sky-200 transition">
+              <a href="${directUrl}" target="_blank" rel="noopener" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg text-xs font-bold bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 hover:bg-sky-100 border border-sky-200 dark:border-sky-800 transition">
                 <i class="fa-solid fa-arrow-up-right-from-square text-[10px]"></i> ${label}
               </a>
             </div>
           `;
         } else if (resStr) {
           resourceSnippet = `
-            <p class="text-xs text-slate-500 mt-1">
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
               <i class="fa-solid fa-bookmark text-sky-500 mr-1"></i> ${resStr}
             </p>
           `;
@@ -659,7 +783,7 @@
         let teachingContent = '';
         if (isSpecial) {
           teachingContent = `
-            <div class="p-3 bg-white/80 rounded-xl border border-slate-200 text-xs text-slate-600 space-y-1">
+            <div class="p-3 bg-white/80 dark:bg-slate-800/80 rounded-xl border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300 space-y-1">
               <div><strong>Format:</strong> ${item.topic}</div>
               <div><strong>Instructor:</strong> ${item.qaLeader || item.qbLeader || 'Bishopric'}</div>
             </div>
@@ -668,27 +792,27 @@
           teachingContent = `
             <div class="grid grid-cols-1 ${activeQuorumFilter === 'ALL' ? 'sm:grid-cols-2' : ''} gap-3">
               ${(activeQuorumFilter === 'ALL' || activeQuorumFilter === 'A') ? `
-                <div class="p-3 bg-sky-50/60 rounded-xl border border-sky-100">
-                  <div class="text-xs font-bold text-sky-900 mb-1 flex items-center justify-between">
+                <div class="p-3 bg-sky-50/60 dark:bg-sky-950/30 rounded-xl border border-sky-100 dark:border-sky-900">
+                  <div class="text-xs font-bold text-sky-900 dark:text-sky-300 mb-1 flex items-center justify-between">
                     <span>Quorum A</span>
-                    <span class="text-[10px] bg-sky-200/60 text-sky-800 px-1.5 py-0.5 rounded font-bold">${roomA}</span>
+                    <span class="text-[10px] bg-sky-200/60 dark:bg-sky-900 text-sky-800 dark:text-sky-200 px-1.5 py-0.5 rounded font-bold">${roomA}</span>
                   </div>
-                  <div class="text-xs text-slate-700 space-y-0.5">
-                    <div><span class="text-slate-500">5-10m Thought:</span> <strong>${item.qaYouth}</strong></div>
-                    <div><span class="text-slate-500">Adult Leader:</span> <strong>${item.qaLeader}</strong></div>
+                  <div class="text-xs text-slate-700 dark:text-slate-300 space-y-0.5">
+                    <div><span class="text-slate-500 dark:text-slate-400">5-10m Thought:</span> <strong>${item.qaYouth}</strong></div>
+                    <div><span class="text-slate-500 dark:text-slate-400">Adult Leader:</span> <strong>${item.qaLeader}</strong></div>
                   </div>
                 </div>
               ` : ''}
 
               ${(activeQuorumFilter === 'ALL' || activeQuorumFilter === 'B') ? `
-                <div class="p-3 bg-indigo-50/60 rounded-xl border border-indigo-100">
-                  <div class="text-xs font-bold text-indigo-900 mb-1 flex items-center justify-between">
+                <div class="p-3 bg-indigo-50/60 dark:bg-indigo-950/30 rounded-xl border border-indigo-100 dark:border-indigo-900">
+                  <div class="text-xs font-bold text-indigo-900 dark:text-indigo-300 mb-1 flex items-center justify-between">
                     <span>Quorum B</span>
-                    <span class="text-[10px] bg-indigo-200/60 text-indigo-800 px-1.5 py-0.5 rounded font-bold">${roomB}</span>
+                    <span class="text-[10px] bg-indigo-200/60 dark:bg-indigo-900 text-indigo-800 dark:text-indigo-200 px-1.5 py-0.5 rounded font-bold">${roomB}</span>
                   </div>
-                  <div class="text-xs text-slate-700 space-y-0.5">
-                    <div><span class="text-slate-500">5-10m Thought:</span> <strong>${item.qbYouth}</strong></div>
-                    <div><span class="text-slate-500">Adult Leader:</span> <strong>${item.qbLeader}</strong></div>
+                  <div class="text-xs text-slate-700 dark:text-slate-300 space-y-0.5">
+                    <div><span class="text-slate-500 dark:text-slate-400">5-10m Thought:</span> <strong>${item.qbYouth}</strong></div>
+                    <div><span class="text-slate-500 dark:text-slate-400">Adult Leader:</span> <strong>${item.qbLeader}</strong></div>
                   </div>
                 </div>
               ` : ''}
@@ -702,7 +826,7 @@
             ${specialTag}
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base">${item.topic}</h3>
+            <h3 class="font-bold text-slate-900 dark:text-white text-base">${item.topic}</h3>
             ${resourceSnippet}
           </div>
           ${teachingContent}
@@ -719,19 +843,19 @@
       if (cat.includes('family') || cat.includes('no activity') || cat.includes('none') || cat.includes('cancel')) {
         return {
           type: 'family',
-          badgeClass: 'bg-rose-100 text-rose-800 border-rose-300',
-          cardBg: 'bg-rose-50/50 border-rose-200',
+          badgeClass: 'bg-rose-100 dark:bg-rose-950 text-rose-800 dark:text-rose-300 border-rose-300 dark:border-rose-800',
+          cardBg: 'bg-rose-50/50 dark:bg-rose-950/20 border-rose-200 dark:border-rose-900',
           label: catRaw || 'Family Week (No Activity)',
           isNoActivity: true
         };
       }
 
-      // Yellow: temple activity (RSVP required)
+      // Yellow: temple activity (RSVP)
       if (cat.includes('temple') || cat.includes('baptism')) {
         return {
           type: 'temple',
-          badgeClass: 'bg-amber-100 text-amber-900 border-amber-300',
-          cardBg: 'bg-amber-50/40 border-amber-200',
+          badgeClass: 'bg-amber-100 dark:bg-amber-950 text-amber-900 dark:text-amber-300 border-amber-300 dark:border-amber-800',
+          cardBg: 'bg-amber-50/40 dark:bg-amber-950/20 border-amber-200 dark:border-amber-900',
           label: catRaw || 'Temple Activity (RSVP Req.)',
           isNoActivity: false,
           isTemple: true
@@ -742,8 +866,8 @@
       if (cat.includes('combine') || cat.includes('joint') || cat.includes('presidency') || cat.includes('ward')) {
         return {
           type: 'combined',
-          badgeClass: 'bg-sky-100 text-sky-800 border-sky-300',
-          cardBg: 'bg-white border-sky-200',
+          badgeClass: 'bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 border-sky-300 dark:border-sky-800',
+          cardBg: 'bg-white dark:bg-slate-900 border-sky-200 dark:border-sky-900',
           label: catRaw || 'Combined Activity',
           isNoActivity: false
         };
@@ -753,18 +877,18 @@
       if (cat.includes('camp') || cat.includes('overnight') || cat.includes('hike') || cat.includes('backpack') || cat.includes('outdoor')) {
         return {
           type: 'camp',
-          badgeClass: 'bg-slate-900 text-slate-100 border-slate-700',
-          cardBg: 'bg-slate-100/80 border-slate-300',
+          badgeClass: 'bg-slate-900 dark:bg-black text-slate-100 border-slate-700',
+          cardBg: 'bg-slate-100/80 dark:bg-slate-900/60 border-slate-300 dark:border-slate-700',
           label: catRaw || 'Camp / High Adventure',
           isNoActivity: false
         };
       }
 
-      // Green: standard activity (default)
+      // Green: activity (default)
       return {
         type: 'standard',
-        badgeClass: 'bg-emerald-100 text-emerald-800 border-emerald-300',
-        cardBg: 'bg-white border-slate-200',
+        badgeClass: 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800',
+        cardBg: 'bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800',
         label: catRaw || 'Standard Activity',
         isNoActivity: false
       };
@@ -784,12 +908,15 @@
         const card = document.createElement('div');
         card.className = `p-5 rounded-2xl border ${styleInfo.cardBg} shadow-sm space-y-4`;
 
-        let rsvpButton = '';
+        let actionButtons = '';
         if (!styleInfo.isNoActivity) {
           const rsvpLink = String(item.rsvp || "").trim();
+          const calUrl = generateGoogleCalUrl(item);
+
+          let rsvpBtn = '';
           if (rsvpLink && rsvpLink.startsWith('http')) {
-            rsvpButton = `
-              <a href="${rsvpLink}" target="_blank" rel="noopener" class="w-full py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition shadow-xs">
+            rsvpBtn = `
+              <a href="${rsvpLink}" target="_blank" rel="noopener" class="flex-1 py-2 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs flex items-center justify-center gap-1.5 transition shadow-xs">
                 <i class="fa-solid fa-clipboard-check"></i> RSVP Form Link
               </a>
             `;
@@ -802,25 +929,34 @@
 
             if (advisorPhone) {
               const smsText = encodeURIComponent(`Hi ${item.leader}, my son will attend the ${item.title} activity on ${item.date}!`);
-              rsvpButton = `
-                <a href="sms:${advisorPhone}?body=${smsText}" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition border border-slate-200">
-                  <i class="fa-solid fa-comment-sms text-emerald-600"></i> Text RSVP to ${item.leader}
+              rsvpBtn = `
+                <a href="sms:${advisorPhone}?body=${smsText}" class="flex-1 py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 transition border border-slate-200 dark:border-slate-700">
+                  <i class="fa-solid fa-comment-sms text-emerald-600"></i> Text RSVP
                 </a>
               `;
             } else {
-              rsvpButton = `
-                <button onclick="alert('To RSVP, please message ${item.leader} or reply in the Quorum GroupMe chat!')" class="w-full py-2 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs flex items-center justify-center gap-1.5 transition border border-slate-200">
+              rsvpBtn = `
+                <button onclick="alert('To RSVP, please message ${item.leader} or reply in the Quorum GroupMe chat!')" class="flex-1 py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 font-bold text-xs flex items-center justify-center gap-1.5 transition border border-slate-200 dark:border-slate-700">
                   <i class="fa-solid fa-envelope"></i> RSVP Info
                 </button>
               `;
             }
           }
+
+          actionButtons = `
+            <div class="flex items-center gap-2 pt-1">
+              ${rsvpBtn}
+              <a href="${calUrl}" target="_blank" rel="noopener" class="py-2 px-3 rounded-xl bg-sky-50 dark:bg-sky-950 hover:bg-sky-100 text-sky-700 dark:text-sky-300 font-bold text-xs flex items-center justify-center gap-1.5 transition border border-sky-200 dark:border-sky-800" title="Add to Google Calendar">
+                <i class="fa-solid fa-calendar-plus text-sky-600"></i> Add to Cal
+              </a>
+            </div>
+          `;
         }
 
         let templeBanner = '';
         if (styleInfo.isTemple) {
           templeBanner = `
-            <div class="px-2.5 py-1 rounded-lg bg-amber-100/80 border border-amber-300 text-amber-900 text-[11px] font-semibold flex items-center gap-1.5">
+            <div class="px-2.5 py-1 rounded-lg bg-amber-100/80 dark:bg-amber-950/60 border border-amber-300 dark:border-amber-800 text-amber-900 dark:text-amber-200 text-[11px] font-semibold flex items-center gap-1.5">
               <i class="fa-solid fa-triangle-exclamation text-amber-700"></i> Temple Attendance: RSVP Required & Recommended in advance!
             </div>
           `;
@@ -834,24 +970,24 @@
             </span>
           </div>
           <div>
-            <h3 class="font-bold text-slate-900 text-base">${item.title}</h3>
-            ${!styleInfo.isNoActivity ? `<p class="text-xs text-slate-500 mt-0.5"><i class="fa-regular fa-clock text-emerald-600"></i> ${item.time || '7:00 - 8:15 PM'}</p>` : ''}
+            <h3 class="font-bold text-slate-900 dark:text-white text-base">${item.title}</h3>
+            ${!styleInfo.isNoActivity ? `<p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5"><i class="fa-regular fa-clock text-emerald-600"></i> ${item.time || '7:00 - 8:15 PM'}</p>` : ''}
           </div>
 
           ${templeBanner}
 
-          <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-100 space-y-1.5 text-xs text-slate-700">
-            <div><strong class="text-slate-900"><i class="fa-solid fa-location-dot text-rose-500 w-4"></i> Location:</strong> ${item.location}</div>
-            <div><strong class="text-slate-900"><i class="fa-solid fa-shirt text-indigo-500 w-4"></i> Bring/Wear:</strong> ${item.bring}</div>
+          <div class="p-3.5 rounded-xl bg-slate-50/80 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 space-y-1.5 text-xs text-slate-700 dark:text-slate-300">
+            <div><strong class="text-slate-900 dark:text-white"><i class="fa-solid fa-location-dot text-rose-500 w-4"></i> Location:</strong> ${item.location}</div>
+            <div><strong class="text-slate-900 dark:text-white"><i class="fa-solid fa-shirt text-indigo-500 w-4"></i> Bring/Wear:</strong> ${item.bring}</div>
             ${!styleInfo.isNoActivity ? `
-              <div class="pt-1.5 border-t border-slate-200/60 grid grid-cols-2 gap-2 text-slate-600">
-                <div><span class="text-slate-400">Lead Advisor:</span> <br><strong>${item.leader}</strong></div>
-                <div><span class="text-slate-400">Treats:</span> <br><strong>${item.treats}</strong></div>
+              <div class="pt-1.5 border-t border-slate-200/60 dark:border-slate-700 grid grid-cols-2 gap-2 text-slate-600 dark:text-slate-400">
+                <div><span class="text-slate-400">Lead Advisor:</span> <br><strong class="text-slate-800 dark:text-slate-200">${item.leader}</strong></div>
+                <div><span class="text-slate-400">Treats:</span> <br><strong class="text-slate-800 dark:text-slate-200">${item.treats}</strong></div>
               </div>
             ` : ''}
           </div>
 
-          ${rsvpButton}
+          ${actionButtons}
         `;
 
         container.appendChild(card);
@@ -886,23 +1022,23 @@
           const avatarHtml = renderAvatar(l.photo, l.name, "w-11 h-11 text-xs");
 
           const card = document.createElement('div');
-          card.className = `p-3.5 rounded-xl border ${isFloating ? 'bg-amber-50 border-amber-200' : 'bg-slate-50 border-slate-200'} flex flex-col justify-between text-xs space-y-2.5`;
+          card.className = `p-3.5 rounded-xl border ${isFloating ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-200 dark:border-amber-900' : 'bg-slate-50 dark:bg-slate-800/60 border-slate-200 dark:border-slate-700'} flex flex-col justify-between text-xs space-y-2.5`;
           card.innerHTML = `
             <div class="flex items-center justify-between gap-2.5">
               <div class="flex items-center gap-2.5">
                 ${avatarHtml}
                 <div>
-                  <div class="font-bold text-slate-900 text-sm">${l.name}</div>
-                  <div class="text-slate-500 text-[11px]">${l.role || 'Advisor'}</div>
+                  <div class="font-bold text-slate-900 dark:text-white text-sm">${l.name}</div>
+                  <div class="text-slate-500 dark:text-slate-400 text-[11px]">${l.role || 'Advisor'}</div>
                 </div>
               </div>
-              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isFloating ? 'bg-amber-200 text-amber-800' : 'bg-sky-100 text-sky-800'} whitespace-nowrap self-start">
+              <span class="px-2 py-0.5 rounded text-[10px] font-bold ${isFloating ? 'bg-amber-200 dark:bg-amber-900 text-amber-800 dark:text-amber-200' : 'bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300'} whitespace-nowrap self-start">
                 ${l.quorum}
               </span>
             </div>
             ${hasPhone ? `
-              <div class="flex items-center justify-between pt-2 border-t border-slate-200/60">
-                <a href="tel:${telNumber}" class="text-[12px] text-sky-700 hover:text-sky-900 hover:underline font-mono font-semibold flex items-center gap-1.5" title="Call ${l.name}">
+              <div class="flex items-center justify-between pt-2 border-t border-slate-200/60 dark:border-slate-700">
+                <a href="tel:${telNumber}" class="text-[12px] text-sky-700 dark:text-sky-400 hover:underline font-mono font-semibold flex items-center gap-1.5" title="Call ${l.name}">
                   <i class="fa-solid fa-phone text-[10px] text-sky-600"></i> ${l.phone}
                 </a>
                 <div class="flex items-center gap-1.5">
@@ -933,20 +1069,20 @@
       } else {
         SCHEDULE_DATA.youthRoster.forEach(y => {
           const isPresidency = y.calling && !y.calling.toLowerCase().includes('member');
-          const badgeColor = isPresidency ? 'bg-emerald-100 text-emerald-800 border-emerald-200' : 'bg-slate-100 text-slate-600 border-slate-200';
+          const badgeColor = isPresidency ? 'bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800' : 'bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700';
           const telNumber = cleanPhone(y.phone);
           const hasPhone = telNumber.length > 0;
           const avatarHtml = renderAvatar(y.photo, y.name, "w-10 h-10 text-xs");
 
           const row = document.createElement('div');
-          row.className = "p-3 rounded-xl border border-slate-100 bg-slate-50 space-y-2";
+          row.className = "p-3 rounded-xl border border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-800/60 space-y-2";
           row.innerHTML = `
             <div class="flex items-center justify-between gap-2">
               <div class="flex items-center gap-2.5">
                 ${avatarHtml}
                 <div>
-                  <div class="font-bold text-slate-800 text-sm">${y.name}</div>
-                  <div class="text-[11px] text-slate-500">${y.parents ? `Parents: <strong class="text-slate-700">${y.parents}</strong>` : ''}</div>
+                  <div class="font-bold text-slate-800 dark:text-white text-sm">${y.name}</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">${y.parents ? `Parents: <strong class="text-slate-700 dark:text-slate-300">${y.parents}</strong>` : ''}</div>
                 </div>
               </div>
               <span class="px-2 py-0.5 rounded text-[10px] font-semibold border ${badgeColor} whitespace-nowrap self-start">
@@ -954,8 +1090,8 @@
               </span>
             </div>
             ${hasPhone ? `
-              <div class="flex items-center justify-between pt-2 border-t border-slate-200/60">
-                <a href="tel:${telNumber}" class="text-[12px] text-sky-700 hover:text-sky-900 hover:underline font-mono font-semibold flex items-center gap-1.5" title="Call parent">
+              <div class="flex items-center justify-between pt-2 border-t border-slate-200/60 dark:border-slate-700">
+                <a href="tel:${telNumber}" class="text-[12px] text-sky-700 dark:text-sky-400 hover:underline font-mono font-semibold flex items-center gap-1.5" title="Call parent">
                   <i class="fa-solid fa-phone text-[10px] text-sky-600"></i> ${y.phone}
                 </a>
                 <div class="flex items-center gap-1.5">
@@ -1000,13 +1136,13 @@
 
       if (nextSunday) {
         const item = document.createElement('div');
-        item.className = "p-3.5 rounded-xl border border-sky-100 bg-sky-50/50 space-y-1.5";
+        item.className = "p-3.5 rounded-xl border border-sky-100 dark:border-sky-900 bg-sky-50/50 dark:bg-sky-950/20 space-y-1.5";
         item.innerHTML = `
-          <div class="flex items-center justify-between font-bold text-sky-900">
+          <div class="flex items-center justify-between font-bold text-sky-900 dark:text-sky-300">
             <span><i class="fa-solid fa-paper-plane mr-1 text-sky-600"></i> Thursday Broadcast: Sunday Lesson</span>
-            <span class="text-[10px] bg-sky-200/60 px-2 py-0.5 rounded">${nextSunday.date}</span>
+            <span class="text-[10px] bg-sky-200/60 dark:bg-sky-900 px-2 py-0.5 rounded">${nextSunday.date}</span>
           </div>
-          <p class="text-slate-700 font-mono text-[11px] leading-relaxed bg-white p-2.5 rounded-lg border border-sky-100 whitespace-pre-line">
+          <p class="text-slate-700 dark:text-slate-300 font-mono text-[11px] leading-relaxed bg-white dark:bg-slate-800 p-2.5 rounded-lg border border-sky-100 dark:border-sky-900 whitespace-pre-line">
             Deacons Quorum Sunday Lesson (${nextSunday.date})
             Topic: ${nextSunday.topic}
             Resource: ${nextSunday.resource}
@@ -1025,13 +1161,13 @@
 
       if (nextTuesday) {
         const item = document.createElement('div');
-        item.className = "p-3.5 rounded-xl border border-emerald-100 bg-emerald-50/50 space-y-1.5";
+        item.className = "p-3.5 rounded-xl border border-emerald-100 dark:border-emerald-900 bg-emerald-50/50 dark:bg-emerald-950/20 space-y-1.5";
         item.innerHTML = `
-          <div class="flex items-center justify-between font-bold text-emerald-900">
+          <div class="flex items-center justify-between font-bold text-emerald-900 dark:text-emerald-300">
             <span><i class="fa-solid fa-paper-plane mr-1 text-emerald-600"></i> Monday Broadcast: Tuesday Activity</span>
-            <span class="text-[10px] bg-emerald-200/60 px-2 py-0.5 rounded">${nextTuesday.date}</span>
+            <span class="text-[10px] bg-emerald-200/60 dark:bg-emerald-900 px-2 py-0.5 rounded">${nextTuesday.date}</span>
           </div>
-          <p class="text-slate-700 font-mono text-[11px] leading-relaxed bg-white p-2.5 rounded-lg border border-emerald-100 whitespace-pre-line">
+          <p class="text-slate-700 dark:text-slate-300 font-mono text-[11px] leading-relaxed bg-white dark:bg-slate-800 p-2.5 rounded-lg border border-emerald-100 dark:border-emerald-900 whitespace-pre-line">
             Deacons Combined Tuesday Activity
             Activity: ${nextTuesday.title}
             Time: ${nextTuesday.time || '7:00 - 8:15 PM'}
@@ -1048,11 +1184,11 @@
     function setFloatingAdvisor(room) {
       document.getElementById('floating-room').innerText = room;
       if (room.includes('A')) {
-        document.getElementById('opt-qa').className = "py-2.5 px-3 border-2 border-brand-500 bg-brand-50 text-brand-800 rounded-xl text-xs font-bold text-center";
-        document.getElementById('opt-qb').className = "py-2.5 px-3 border border-slate-200 bg-white text-slate-700 rounded-xl text-xs font-medium text-center hover:bg-slate-50";
+        document.getElementById('opt-qa').className = "py-2.5 px-3 border-2 border-brand-500 bg-brand-50 dark:bg-brand-950 text-brand-800 dark:text-sky-300 rounded-xl text-xs font-bold text-center";
+        document.getElementById('opt-qb').className = "py-2.5 px-3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-medium text-center";
       } else {
-        document.getElementById('opt-qb').className = "py-2.5 px-3 border-2 border-brand-500 bg-brand-50 text-brand-800 rounded-xl text-xs font-bold text-center";
-        document.getElementById('opt-qa').className = "py-2.5 px-3 border border-slate-200 bg-white text-slate-700 rounded-xl text-xs font-medium text-center hover:bg-slate-50";
+        document.getElementById('opt-qb').className = "py-2.5 px-3 border-2 border-brand-500 bg-brand-50 dark:bg-brand-950 text-brand-800 dark:text-sky-300 rounded-xl text-xs font-bold text-center";
+        document.getElementById('opt-qa').className = "py-2.5 px-3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-medium text-center";
       }
     }
 
@@ -1085,7 +1221,7 @@
       if (type === 'additional') window.open(ADDITIONAL_RESOURCES_URL, '_blank');
     }
 
-    window.onload = init;
+    window.onload = () => init(false);
   </script>
 </body>
 </html>
