@@ -81,7 +81,7 @@
             </span>
           </div>
           <p class="text-xs text-sky-200" id="header-counts">
-            Group A (<span id="hdr-qa-room">Room 104</span>) &bull; Group B (<span id="hdr-qb-room">Room 108</span>) &bull; Combined Activities
+            Group A (<span id="hdr-qa-room">Room 109</span>) &bull; Group B (<span id="hdr-qb-room">Room 104</span>) &bull; Combined Activities
           </p>
         </div>
       </div>
@@ -97,11 +97,12 @@
           <i class="fa-solid fa-moon" id="dark-icon"></i>
         </button>
 
-        <span id="two-deep-badge" class="px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-medium flex items-center gap-1.5">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-          Floating: <strong id="floating-room">Room 104</strong>
+        <!-- FLOATING ADVISOR PILL -->
+        <span id="two-deep-badge" class="max-w-[200px] truncate px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-medium flex items-center gap-1.5 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
+          <span>Floating: <strong id="floating-room" class="font-bold">Room 104</strong></span>
         </span>
-        <button onclick="openPhotos()" class="px-3 py-1.5 rounded-full bg-sky-500 hover:bg-sky-400 text-white font-semibold flex items-center gap-1.5 transition shadow">
+        <button onclick="openPhotos()" class="px-3 py-1.5 rounded-full bg-sky-500 hover:bg-sky-400 text-white font-semibold flex items-center gap-1.5 transition shadow shrink-0">
           <i class="fa-solid fa-images"></i> Photos
         </button>
       </div>
@@ -152,7 +153,7 @@
       <div class="p-3 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-300">
         <span class="font-bold text-slate-700 dark:text-slate-200"><i class="fa-solid fa-palette text-sky-600 mr-1"></i> Sunday Legend:</span>
         <div class="flex flex-wrap items-center gap-2">
-          <span class="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-semibold border border-sky-200 dark:border-sky-800">Regular Sunday</span>
+          <span class="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-semibold border border-sky-200 dark:border-sky-800">Regular Sunday (FTSOY)</span>
           <span class="px-2 py-0.5 rounded bg-purple-100 dark:bg-purple-950 text-purple-700 dark:text-purple-300 font-semibold border border-purple-200 dark:border-purple-800">5th Sunday (Bishopric)</span>
           <span class="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-semibold border border-amber-200 dark:border-amber-800">Conference Weekend</span>
         </div>
@@ -219,7 +220,7 @@
               <h3 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full bg-sky-500"></span> <span id="label-group-a">Group A</span>
               </h3>
-              <div class="text-xs text-sky-700 dark:text-sky-400 font-semibold mt-0.5" id="roster-qa-room">Meeting Room: Room 104</div>
+              <div class="text-xs text-sky-700 dark:text-sky-400 font-semibold mt-0.5" id="roster-qa-room">Meeting Room: Room 109</div>
             </div>
             <span id="qa-count-badge" class="px-2 py-0.5 rounded text-xs bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-bold">0 Youth</span>
           </div>
@@ -233,7 +234,7 @@
               <h3 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
                 <span class="w-3 h-3 rounded-full bg-indigo-500"></span> <span id="label-group-b">Group B</span>
               </h3>
-              <div class="text-xs text-indigo-700 dark:text-indigo-400 font-semibold mt-0.5" id="roster-qb-room">Meeting Room: Room 108</div>
+              <div class="text-xs text-indigo-700 dark:text-indigo-400 font-semibold mt-0.5" id="roster-qb-room">Meeting Room: Room 104</div>
             </div>
             <span id="qb-count-badge" class="px-2 py-0.5 rounded text-xs bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-bold">0 Youth</span>
           </div>
@@ -310,11 +311,11 @@
           <div class="space-y-3">
             <label class="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Assign Floating Advisor:</label>
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="setFloatingAdvisor('Room 104')" id="opt-qa" class="py-2.5 px-3 border-2 border-brand-500 bg-brand-50 dark:bg-brand-950 text-brand-800 dark:text-sky-300 rounded-xl text-xs font-bold text-center">
-                Room 104
+              <button onclick="setFloatingAdvisor('Room 109')" id="opt-qa" class="py-2.5 px-3 border-2 border-brand-500 bg-brand-50 dark:bg-brand-950 text-brand-800 dark:text-sky-300 rounded-xl text-xs font-bold text-center">
+                Room 109
               </button>
-              <button onclick="setFloatingAdvisor('Room 108')" id="opt-qb" class="py-2.5 px-3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-medium text-center">
-                Room 108
+              <button onclick="setFloatingAdvisor('Room 104')" id="opt-qb" class="py-2.5 px-3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-medium text-center">
+                Room 104
               </button>
             </div>
           </div>
@@ -480,7 +481,7 @@
     const DIRECT_PHOTOS_ALBUM_URL = "https://photos.google.com/share/AF1QipPg38Rm08zKwOynqAX4hRX2C-2dWHpqP_vLZbPL3Nl_EFTb1_R73ytDMLq6ptbdTA?key=US05LTlMSzNOdkdUVGZzVTNENGpRQXBIdDQ0N1dB";
 
     // 2. Google Apps Script Web App Deployment URL (ending in /exec)
-    const APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyOFZgDvfaN7VOmYrl_WdWE8D92UEb6LK0Yfwqr_ATYLNvVKk3uDWrceRu7G_-utopD/exec";
+    const APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyU0Z1yCXf8yZoqhCZ37QdEYfBWvfyjhVIotd59_od3oj-OhQCpGNOsx1HoCzMf8EWu/exec";
 
     // 3. Camp & Resource Links (Replace with your Google Drive / Google Form sharing links)
     const CAMP_PERMISSION_FORM_URL = "https://www.churchofjesuschrist.org/bc/content/shared/content/english/pdf/callings/young-men/10857_Activity_Permission_and_Medical_Release.pdf";
@@ -593,6 +594,20 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
       return String(phone).replace(/[^\d+]/g, '');
     }
 
+    function cleanConfigValue(val, fallback = "") {
+      if (!val) return fallback;
+      let str = String(val).trim();
+      if (str.includes(",")) {
+        const parts = str.split(",");
+        for (let p of parts) {
+          p = p.trim();
+          if (p && !p.match(/^[A-Z_]{4,}$/)) return p;
+        }
+        return parts[0].trim();
+      }
+      return str;
+    }
+
     function getInitials(name) {
       if (!name) return "??";
       const parts = name.trim().split(/\s+/);
@@ -693,41 +708,44 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
 
     function applyConfig() {
       if (!APP_DATA) return;
-      const org = APP_DATA.orgName || "Deacons Quorum";
+      const org = cleanConfigValue(APP_DATA.orgName, "Deacons Quorum");
       document.getElementById('org-display-title').innerText = `${org} Hub`;
       document.getElementById('page-title').innerText = `${org} | Online Hub`;
 
-      const themeType = APP_DATA.themeType || 'Aaronic';
+      const themeType = cleanConfigValue(APP_DATA.themeType, 'Aaronic');
       const themeLabel = document.getElementById('theme-btn-label');
       if (themeLabel) {
         themeLabel.innerText = themeType.toLowerCase().includes('yw') ? "YW Theme" : "Theme";
       }
 
-      if (APP_DATA.quorumARoom) {
-        document.getElementById('hdr-qa-room').innerText = APP_DATA.quorumARoom;
-        document.getElementById('roster-qa-room').innerText = `Meeting Room: ${APP_DATA.quorumARoom}`;
-        document.getElementById('opt-qa').innerText = APP_DATA.quorumARoom;
-      }
-      if (APP_DATA.quorumBRoom) {
-        document.getElementById('hdr-qb-room').innerText = APP_DATA.quorumBRoom;
-        document.getElementById('roster-qb-room').innerText = `Meeting Room: ${APP_DATA.quorumBRoom}`;
-        document.getElementById('opt-qb').innerText = APP_DATA.quorumBRoom;
-      }
-      if (APP_DATA.floatingAdvisorAssignment) {
-        setFloatingAdvisor(APP_DATA.floatingAdvisorAssignment);
-      }
+      const roomA = cleanConfigValue(APP_DATA.quorumARoom, "Room 109");
+      const roomB = cleanConfigValue(APP_DATA.quorumBRoom, "Room 104");
+
+      document.getElementById('hdr-qa-room').innerText = roomA;
+      document.getElementById('roster-qa-room').innerText = `Meeting Room: ${roomA}`;
+      document.getElementById('opt-qa').innerText = roomA;
+
+      document.getElementById('hdr-qb-room').innerText = roomB;
+      document.getElementById('roster-qb-room').innerText = `Meeting Room: ${roomB}`;
+      document.getElementById('opt-qb').innerText = roomB;
+
+      const floatAssign = cleanConfigValue(APP_DATA.floatingAdvisorAssignment, roomB);
+      setFloatingAdvisor(floatAssign);
     }
 
     function renderSundaySchedule() {
       const container = document.getElementById('sunday-cards-container');
       if (!container || !APP_DATA || !APP_DATA.sundays) return;
 
+      const roomA = cleanConfigValue(APP_DATA.quorumARoom, 'Room 109');
+      const roomB = cleanConfigValue(APP_DATA.quorumBRoom, 'Room 104');
+
       container.innerHTML = APP_DATA.sundays.map(s => {
         const type = (s.type || "Regular").toLowerCase();
         const isConf = type.includes("conference");
         const is5th = type.includes("5th");
 
-        let badge = `<span class="px-2 py-0.5 text-xs rounded bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-bold">Quorum Lesson</span>`;
+        let badge = `<span class="px-2 py-0.5 text-xs rounded bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-bold">FTSOY Lesson</span>`;
         let cardBg = "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800";
 
         if (isConf) {
@@ -743,7 +761,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
           linkBtn = `
             <a href="${s.resource}" target="_blank" rel="noopener noreferrer" 
                class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900 border border-sky-200 dark:border-sky-800 text-xs font-bold transition">
-              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open Lesson Material
+              <i class="fa-solid fa-arrow-up-right-from-square"></i> Open FTSOY Material
             </a>
           `;
         }
@@ -763,12 +781,12 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
             ${!isConf ? `
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs border-t border-slate-100 dark:border-slate-800">
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                  <div class="font-bold text-sky-700 dark:text-sky-300">Group A (${APP_DATA.quorumARoom || 'Room 104'})</div>
+                  <div class="font-bold text-sky-700 dark:text-sky-300">Group A (${roomA})</div>
                   <div class="mt-1">Youth: <strong>${s.qaYouth}</strong> (5-10m)</div>
                   <div>Advisor: <strong>${s.qaLeader}</strong></div>
                 </div>
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                  <div class="font-bold text-indigo-700 dark:text-indigo-300">Group B (${APP_DATA.quorumBRoom || 'Room 108'})</div>
+                  <div class="font-bold text-indigo-700 dark:text-indigo-300">Group B (${roomB})</div>
                   <div class="mt-1">Youth: <strong>${s.qbYouth}</strong> (5-10m)</div>
                   <div>Advisor: <strong>${s.qbLeader}</strong></div>
                 </div>
@@ -981,12 +999,14 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
     }
 
     function setFloatingAdvisor(room) {
-      FLOATING_ROOM = room;
-      document.getElementById('floating-room').innerText = room;
+      const cleanRoom = cleanConfigValue(room, 'Room 104');
+      FLOATING_ROOM = cleanRoom;
+      document.getElementById('floating-room').innerText = cleanRoom;
       const optQa = document.getElementById('opt-qa');
       const optQb = document.getElementById('opt-qb');
       if (optQa && optQb) {
-        if (room.includes("104")) {
+        const roomA = cleanConfigValue(APP_DATA ? APP_DATA.quorumARoom : 'Room 109');
+        if (cleanRoom === roomA) {
           optQa.className = "py-2.5 px-3 border-2 border-brand-500 bg-brand-50 dark:bg-brand-950 text-brand-800 dark:text-sky-300 rounded-xl text-xs font-bold text-center";
           optQb.className = "py-2.5 px-3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-medium text-center";
         } else {
@@ -1020,12 +1040,12 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
       APP_DATA = {
         orgName: "Deacons Quorum",
         themeType: "Aaronic",
-        quorumARoom: "Room 104",
-        quorumBRoom: "Room 108",
+        quorumARoom: "Room 109",
+        quorumBRoom: "Room 104",
         floatingAdvisorAssignment: "Room 104",
         sundays: [
-          { date: "Jan 10, 2027", type: "Regular", topic: "Covenants & Ordinances", qaYouth: "Logan M.", qaLeader: "Brother Jones", qbYouth: "Liam N.", qbLeader: "Brother Clark", resource: "FSY Guide p. 10-13" },
-          { date: "Jan 17, 2027", type: "Regular", topic: "Living Prophets", qaYouth: "Jacob T.", qaLeader: "Brother Smith", qbYouth: "Noah H.", qbLeader: "Brother White", resource: "FSY Guide p. 14-17" }
+          { date: "Jan 10, 2027", type: "Regular", topic: "Covenants & Ordinances", qaYouth: "Logan M.", qaLeader: "Brother Jones", qbYouth: "Liam N.", qbLeader: "Brother Clark", resource: "https://www.churchofjesuschrist.org/study/ftsoy/2027/01?lang=eng" },
+          { date: "Jan 17, 2027", type: "Regular", topic: "Living Prophets", qaYouth: "Jacob T.", qaLeader: "Brother Smith", qbYouth: "Noah H.", qbLeader: "Brother White", resource: "https://www.churchofjesuschrist.org/study/ftsoy/2027/01?lang=eng" }
         ],
         tuesdays: [
           { date: "Jan 12, 2027", title: "Quorum Floor Hockey", category: "Standard", time: "7:00 - 8:15 PM", location: "Church Gym", bring: "Athletic wear", leader: "Brother Jones", treats: "Brother Clark", rsvp: "" }
