@@ -140,7 +140,23 @@
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-8 flex-grow w-full">
+  <main class="max-w-6xl mx-auto px-4 py-6 flex-grow w-full space-y-6">
+
+    <!-- HERO: "NEXT UP" SPOTLIGHT BANNER -->
+    <section id="next-up-banner" class="hidden rounded-2xl bg-gradient-to-br from-slate-900 via-brand-900 to-slate-900 text-white p-5 border border-orange-500/30 shadow-md relative overflow-hidden">
+      <div class="absolute -right-10 -bottom-10 w-44 h-44 bg-orange-500/10 rounded-full blur-2xl pointer-events-none"></div>
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 relative z-10">
+        <div class="space-y-1">
+          <div class="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-orange-500/20 text-orange-400 border border-orange-500/30 text-xs font-black uppercase tracking-wider">
+            <span class="w-2 h-2 rounded-full bg-orange-400 animate-ping"></span>
+            Next Upcoming Event
+          </div>
+          <h2 id="next-up-title" class="text-xl font-extrabold tracking-tight text-white">Loading next activity...</h2>
+          <div id="next-up-meta" class="text-xs text-slate-300 flex flex-wrap items-center gap-x-4 gap-y-1"></div>
+        </div>
+        <div id="next-up-actions" class="flex items-center gap-2 shrink-0"></div>
+      </div>
+    </section>
 
     <!-- TAB 1: SUNDAY LESSONS -->
     <section id="view-sunday" class="space-y-6">
@@ -202,14 +218,22 @@
 
     <!-- TAB 3: ROSTERS & DIRECTORY -->
     <section id="view-roster" class="space-y-6 hidden">
-      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+      <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-bold text-slate-900 dark:text-white">Members & Leadership Directory</h2>
           <p class="text-sm text-slate-500 dark:text-slate-400">Includes member profile photos, presidency callings, and 1-click contact actions.</p>
         </div>
-        <button onclick="init(true)" class="px-3 py-1.5 text-xs bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 hover:bg-sky-100 rounded-lg font-semibold border border-sky-200 dark:border-sky-800 transition">
-          <i class="fa-solid fa-arrows-rotate"></i> Force Sync
-        </button>
+        <div class="flex items-center gap-2">
+          <!-- INSTANT ROSTER SEARCH -->
+          <div class="relative">
+            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+            <input type="text" id="roster-search-input" oninput="filterRosters()" placeholder="Search directory..."
+                   class="pl-8 pr-3 py-1.5 text-xs rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-slate-900 dark:text-white focus:outline-hidden focus:ring-2 focus:ring-orange-500">
+          </div>
+          <button onclick="init(true)" class="px-3 py-1.5 text-xs bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 hover:bg-sky-100 rounded-lg font-semibold border border-sky-200 dark:border-sky-800 transition">
+            <i class="fa-solid fa-arrows-rotate"></i> Sync
+          </button>
+        </div>
       </div>
 
       <!-- ADVISORS CARDS -->
@@ -341,7 +365,7 @@
           <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
               <h3 class="font-bold text-slate-900 dark:text-white text-base">Presidency Meeting Agenda</h3>
-              <p class="text-xs text-slate-500 dark:text-slate-400">Filled by Youth Secretaries during monthly council</p>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Auto-saved locally for youth presidency meetings</p>
             </div>
             <button onclick="window.print()" class="px-3 py-1.5 text-xs bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-slate-700 dark:text-slate-200 rounded-lg font-medium transition">
               <i class="fa-solid fa-print"></i> Print Agenda
@@ -352,7 +376,7 @@
             <div class="grid grid-cols-2 gap-4">
               <div>
                 <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">Presidency:</label>
-                <select class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+                <select id="agenda-group" onchange="saveAgendaNotes()" class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
                   <option>Combined Presidency Meeting</option>
                   <option>Group A Presidency</option>
                   <option>Group B Presidency</option>
@@ -360,28 +384,28 @@
               </div>
               <div>
                 <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">Date:</label>
-                <input type="date" class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100" value="2027-01-10">
+                <input type="date" id="agenda-date" onchange="saveAgendaNotes()" class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
               </div>
             </div>
 
             <div>
               <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">1. Spiritual Thought & Prayer:</label>
-              <input type="text" placeholder="Name and Scripture reference..." class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+              <input type="text" id="agenda-prayer" oninput="saveAgendaNotes()" placeholder="Name and Scripture reference..." class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
             </div>
 
             <div>
               <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">2. Ministering & Fellowshipping Needs:</label>
-              <textarea rows="2" placeholder="Notes on youth who missed recent activities or have birthdays..." class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"></textarea>
+              <textarea rows="2" id="agenda-fellowship" oninput="saveAgendaNotes()" placeholder="Notes on youth who missed recent activities or have birthdays..." class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"></textarea>
             </div>
 
             <div>
               <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">3. Upcoming Tuesday Activities Planning (Next 4 Weeks):</label>
-              <textarea rows="3" placeholder="Assign activity leads, locations, permissions needed..." class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"></textarea>
+              <textarea rows="3" id="agenda-activities" oninput="saveAgendaNotes()" placeholder="Assign activity leads, locations, permissions needed..." class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100"></textarea>
             </div>
 
             <div>
               <label class="text-xs font-semibold text-slate-600 dark:text-slate-400">4. Action Items & Assignments:</label>
-              <input type="text" placeholder="Secretary notes assignments here..." class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
+              <input type="text" id="agenda-actions" oninput="saveAgendaNotes()" placeholder="Secretary notes assignments here..." class="w-full mt-1 border border-slate-300 dark:border-slate-700 rounded-lg p-2 text-sm bg-slate-50 dark:bg-slate-800 text-slate-800 dark:text-slate-100">
             </div>
           </div>
         </div>
@@ -745,6 +769,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
 
     async function init(force = false) {
       initThemeMode();
+      loadAgendaNotes();
       renderSkeletons();
 
       const logoEl = document.getElementById('org-crest-logo');
@@ -763,6 +788,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
         APP_DATA = await res.json();
 
         applyConfig();
+        renderNextUpBanner();
         renderSundaySchedule();
         renderTuesdayActivities();
         renderRosters();
@@ -780,6 +806,36 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
           syncBadge.innerHTML = '<i class="fa-solid fa-circle-exclamation"></i> Offline Cache';
         }
       }
+    }
+
+    function renderNextUpBanner() {
+      const banner = document.getElementById('next-up-banner');
+      if (!banner || !APP_DATA || !APP_DATA.tuesdays || !APP_DATA.tuesdays.length) return;
+
+      const nextEvent = APP_DATA.tuesdays[0];
+      document.getElementById('next-up-title').innerText = nextEvent.title;
+
+      const displayTime = formatActivityTime(nextEvent.time);
+      document.getElementById('next-up-meta').innerHTML = `
+        <span><i class="fa-regular fa-calendar text-orange-400 mr-1"></i> ${nextEvent.date}</span>
+        <span><i class="fa-regular fa-clock text-orange-400 mr-1"></i> ${displayTime}</span>
+        <span><i class="fa-solid fa-location-dot text-rose-400 mr-1"></i> ${nextEvent.location}</span>
+      `;
+
+      const calUrl = generateCalendarUrl(nextEvent);
+      let rsvpMarkup = "";
+      if (nextEvent.rsvp && nextEvent.rsvp.startsWith("http")) {
+        rsvpMarkup = `<a href="${nextEvent.rsvp}" target="_blank" class="px-3.5 py-1.5 rounded-xl bg-orange-500 hover:bg-orange-400 text-slate-900 font-bold text-xs flex items-center gap-1.5 shadow transition"><i class="fa-solid fa-clipboard-check"></i> RSVP</a>`;
+      }
+
+      document.getElementById('next-up-actions').innerHTML = `
+        <a href="${calUrl}" target="_blank" class="px-3.5 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs flex items-center gap-1.5 border border-white/20 transition">
+          <i class="fa-solid fa-calendar-plus text-orange-400"></i> Add to Cal
+        </a>
+        ${rsvpMarkup}
+      `;
+
+      banner.classList.remove('hidden');
     }
 
     function applyConfig() {
@@ -950,13 +1006,17 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
       }).join('');
     }
 
-    function renderRosters() {
+    function renderRosters(filterText = "") {
       if (!APP_DATA) return;
+      const q = filterText.toLowerCase().trim();
 
       // Leaders
       const lBox = document.getElementById('leaders-container');
       if (lBox && APP_DATA.leaderRoster) {
-        lBox.innerHTML = APP_DATA.leaderRoster.map(l => {
+        const filteredLeaders = APP_DATA.leaderRoster.filter(l => 
+          !q || l.name.toLowerCase().includes(q) || (l.role || '').toLowerCase().includes(q)
+        );
+        lBox.innerHTML = filteredLeaders.map(l => {
           const clean = cleanPhone(l.phone);
           return `
             <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 flex items-center gap-3">
@@ -978,19 +1038,26 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
 
       // Group A
       const qaBox = document.getElementById('quorum-a-container');
-      const qaYouth = (APP_DATA.youthRoster || []).filter(y => (y.quorum || '').toLowerCase().includes('a'));
+      const qaYouth = (APP_DATA.youthRoster || [])
+        .filter(y => (y.quorum || '').toLowerCase().includes('a'))
+        .filter(y => !q || y.name.toLowerCase().includes(q) || (y.calling || '').toLowerCase().includes(q) || (y.parents || '').toLowerCase().includes(q));
+
       document.getElementById('qa-count-badge').innerText = `${qaYouth.length} Youth`;
-      if (qaBox) {
-        qaBox.innerHTML = qaYouth.map(y => renderYouthCard(y)).join('');
-      }
+      if (qaBox) qaBox.innerHTML = qaYouth.map(y => renderYouthCard(y)).join('');
 
       // Group B
       const qbBox = document.getElementById('quorum-b-container');
-      const qbYouth = (APP_DATA.youthRoster || []).filter(y => (y.quorum || '').toLowerCase().includes('b'));
+      const qbYouth = (APP_DATA.youthRoster || [])
+        .filter(y => (y.quorum || '').toLowerCase().includes('b'))
+        .filter(y => !q || y.name.toLowerCase().includes(q) || (y.calling || '').toLowerCase().includes(q) || (y.parents || '').toLowerCase().includes(q));
+
       document.getElementById('qb-count-badge').innerText = `${qbYouth.length} Youth`;
-      if (qbBox) {
-        qbBox.innerHTML = qbYouth.map(y => renderYouthCard(y)).join('');
-      }
+      if (qbBox) qbBox.innerHTML = qbYouth.map(y => renderYouthCard(y)).join('');
+    }
+
+    function filterRosters() {
+      const input = document.getElementById('roster-search-input');
+      renderRosters(input ? input.value : "");
     }
 
     function renderYouthCard(y) {
@@ -1122,6 +1189,32 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
       }
     }
 
+    function saveAgendaNotes() {
+      const payload = {
+        group: document.getElementById('agenda-group')?.value || '',
+        date: document.getElementById('agenda-date')?.value || '',
+        prayer: document.getElementById('agenda-prayer')?.value || '',
+        fellowship: document.getElementById('agenda-fellowship')?.value || '',
+        activities: document.getElementById('agenda-activities')?.value || '',
+        actions: document.getElementById('agenda-actions')?.value || ''
+      };
+      localStorage.setItem('hub_agenda_notes', JSON.stringify(payload));
+    }
+
+    function loadAgendaNotes() {
+      try {
+        const saved = localStorage.getItem('hub_agenda_notes');
+        if (!saved) return;
+        const p = JSON.parse(saved);
+        if (p.group && document.getElementById('agenda-group')) document.getElementById('agenda-group').value = p.group;
+        if (p.date && document.getElementById('agenda-date')) document.getElementById('agenda-date').value = p.date;
+        if (p.prayer && document.getElementById('agenda-prayer')) document.getElementById('agenda-prayer').value = p.prayer;
+        if (p.fellowship && document.getElementById('agenda-fellowship')) document.getElementById('agenda-fellowship').value = p.fellowship;
+        if (p.activities && document.getElementById('agenda-activities')) document.getElementById('agenda-activities').value = p.activities;
+        if (p.actions && document.getElementById('agenda-actions')) document.getElementById('agenda-actions').value = p.actions;
+      } catch (e) {}
+    }
+
     function loadFallbackData() {
       APP_DATA = {
         orgName: "Deacons Quorum",
@@ -1149,6 +1242,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
         ]
       };
       applyConfig();
+      renderNextUpBanner();
       renderSundaySchedule();
       renderTuesdayActivities();
       renderRosters();
