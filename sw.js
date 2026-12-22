@@ -1,6 +1,7 @@
-const CACHE_NAME = 'youth-hub-cache-v1';
+const CACHE_NAME = 'fox-pointe-deacons-cache-v3';
 const ASSETS_TO_CACHE = [
   './index.html',
+  './logo.png',
   './manifest.json',
   'https://cdn.tailwindcss.com',
   'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css'
