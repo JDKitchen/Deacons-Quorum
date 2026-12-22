@@ -3,14 +3,15 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title id="page-title">Youth Central | Online Hub</title>
+  <title id="page-title">Fox Pointe Deacons | Quorum Hub 2027</title>
 
   <!-- PWA Metadata -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#082f49">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Youth Hub">
+  <meta name="apple-mobile-web-app-title" content="Deacons Hub">
+  <link rel="apple-touch-icon" href="./logo.png">
 
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
@@ -28,6 +29,10 @@
               700: '#075985',
               800: '#0c4a6e',
               900: '#082f49'
+            },
+            fox: {
+              orange: '#f97316',
+              dark: '#0f172a'
             }
           }
         }
@@ -45,7 +50,7 @@
       </button>
 
       <div class="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-3">
-        <div class="w-10 h-10 rounded-xl bg-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center font-bold text-lg">
+        <div class="w-10 h-10 rounded-xl bg-orange-500/20 text-orange-600 dark:text-orange-400 flex items-center justify-center font-bold text-lg">
           <i class="fa-solid fa-scroll"></i>
         </div>
         <div>
@@ -66,29 +71,33 @@
     </div>
   </div>
 
-  <!-- TOP HEADER -->
-  <header class="bg-gradient-to-r from-brand-900 via-brand-800 to-slate-900 text-white shadow-lg sticky top-0 z-40">
-    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-4">
-      <div class="flex items-center space-x-3">
-        <div class="w-10 h-10 rounded-xl bg-sky-500/20 border border-sky-400/40 flex items-center justify-center text-sky-400 font-bold text-xl">
-          <i class="fa-solid fa-shield-halved" id="org-header-icon"></i>
+  <!-- TOP HEADER WITH QUORUM EMBLEM -->
+  <header class="bg-gradient-to-r from-brand-900 via-slate-900 to-brand-900 text-white shadow-lg sticky top-0 z-40 border-b border-orange-500/20">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center space-x-3.5">
+        <!-- QUORUM EMBLEM LOGO -->
+        <div class="relative w-12 h-12 rounded-xl overflow-hidden bg-slate-900 border-2 border-orange-500/40 shadow-md shadow-orange-950/40 flex items-center justify-center shrink-0">
+          <img id="org-crest-logo" src="./logo.png" alt="Fox Pointe Deacons Quorum 2027 Crest" class="w-full h-full object-contain"
+               onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full bg-slate-900 text-orange-400 flex items-center justify-center font-bold text-xl\'><i class=\'fa-solid fa-shield-halved\'></i></div>';">
         </div>
         <div>
           <div class="flex items-center gap-2">
-            <h1 class="text-xl font-bold tracking-tight" id="org-display-title">Deacons Quorum Hub</h1>
+            <h1 class="text-xl font-extrabold tracking-tight text-white flex items-center gap-1.5" id="org-display-title">
+              Fox Pointe <span class="text-orange-400 font-black">Deacons</span>
+            </h1>
             <span id="sync-status" class="px-2 py-0.5 rounded text-[10px] bg-sky-500/30 text-sky-200 border border-sky-400/30">
               <i class="fa-solid fa-arrows-rotate animate-spin"></i> Connecting...
             </span>
           </div>
-          <p class="text-xs text-sky-200" id="header-counts">
-            Group A (<span id="hdr-qa-room">Room 109</span>) &bull; Group B (<span id="hdr-qb-room">Room 104</span>) &bull; Combined Activities
+          <p class="text-xs text-slate-300" id="header-counts">
+            Group A (<span id="hdr-qa-room">Room 109</span>) &bull; Group B (<span id="hdr-qb-room">Room 104</span>) &bull; 2027 Quorum Hub
           </p>
         </div>
       </div>
 
       <div class="flex items-center space-x-2 text-xs">
         <!-- THEME BUTTON -->
-        <button onclick="openThemeModal()" class="px-3 py-1.5 rounded-full bg-amber-500/20 hover:bg-amber-500/30 border border-amber-400/40 text-amber-300 font-semibold flex items-center gap-1.5 transition">
+        <button onclick="openThemeModal()" class="px-3 py-1.5 rounded-full bg-orange-500/20 hover:bg-orange-500/30 border border-orange-400/40 text-orange-300 font-semibold flex items-center gap-1.5 transition">
           <i class="fa-solid fa-scroll"></i> <span id="theme-btn-label">Theme</span>
         </button>
 
@@ -98,7 +107,7 @@
         </button>
 
         <!-- FLOATING ADVISOR PILL -->
-        <span id="two-deep-badge" class="max-w-[200px] truncate px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-medium flex items-center gap-1.5 shrink-0">
+        <span id="two-deep-badge" class="max-w-[190px] truncate px-3 py-1.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 font-medium flex items-center gap-1.5 shrink-0">
           <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0"></span>
           <span>Floating: <strong id="floating-room" class="font-bold">Room 104</strong></span>
         </span>
@@ -110,7 +119,7 @@
 
     <!-- MAIN NAVIGATION TABS -->
     <div class="max-w-6xl mx-auto px-4 flex border-t border-white/10 overflow-x-auto text-sm">
-      <button onclick="switchTab('sunday')" id="tab-sunday" class="px-4 py-3 font-semibold border-b-2 border-sky-400 text-sky-300 flex items-center gap-2 whitespace-nowrap">
+      <button onclick="switchTab('sunday')" id="tab-sunday" class="px-4 py-3 font-semibold border-b-2 border-orange-400 text-orange-300 flex items-center gap-2 whitespace-nowrap">
         <i class="fa-solid fa-book-bible"></i> Sunday Lessons
       </button>
       <button onclick="switchTab('tuesday')" id="tab-tuesday" class="px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap">
@@ -206,7 +215,7 @@
       <!-- ADVISORS CARDS -->
       <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-4">
         <h3 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
-          <i class="fa-solid fa-user-tie text-sky-600"></i> Adult Advisors & Leadership
+          <i class="fa-solid fa-user-tie text-orange-500"></i> Adult Advisors & Leadership
         </h3>
         <div id="leaders-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </div>
@@ -218,11 +227,11 @@
           <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
               <h3 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-sky-500"></span> <span id="label-group-a">Group A</span>
+                <span class="w-3 h-3 rounded-full bg-orange-500"></span> <span id="label-group-a">Group A</span>
               </h3>
-              <div class="text-xs text-sky-700 dark:text-sky-400 font-semibold mt-0.5" id="roster-qa-room">Meeting Room: Room 109</div>
+              <div class="text-xs text-orange-700 dark:text-orange-400 font-semibold mt-0.5" id="roster-qa-room">Meeting Room: Room 109</div>
             </div>
-            <span id="qa-count-badge" class="px-2 py-0.5 rounded text-xs bg-sky-100 dark:bg-sky-950 text-sky-800 dark:text-sky-300 font-bold">0 Youth</span>
+            <span id="qa-count-badge" class="px-2 py-0.5 rounded text-xs bg-orange-100 dark:bg-orange-950 text-orange-800 dark:text-orange-300 font-bold">0 Youth</span>
           </div>
           <div id="quorum-a-container" class="space-y-2.5 text-sm"></div>
         </div>
@@ -232,11 +241,11 @@
           <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
             <div>
               <h3 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
-                <span class="w-3 h-3 rounded-full bg-indigo-500"></span> <span id="label-group-b">Group B</span>
+                <span class="w-3 h-3 rounded-full bg-slate-800 dark:bg-slate-200"></span> <span id="label-group-b">Group B</span>
               </h3>
-              <div class="text-xs text-indigo-700 dark:text-indigo-400 font-semibold mt-0.5" id="roster-qb-room">Meeting Room: Room 104</div>
+              <div class="text-xs text-slate-700 dark:text-slate-400 font-semibold mt-0.5" id="roster-qb-room">Meeting Room: Room 104</div>
             </div>
-            <span id="qb-count-badge" class="px-2 py-0.5 rounded text-xs bg-indigo-100 dark:bg-indigo-950 text-indigo-800 dark:text-indigo-300 font-bold">0 Youth</span>
+            <span id="qb-count-badge" class="px-2 py-0.5 rounded text-xs bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-bold">0 Youth</span>
           </div>
           <div id="quorum-b-container" class="space-y-2.5 text-sm"></div>
         </div>
@@ -303,7 +312,7 @@
         <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 space-y-5">
           <div class="border-b border-slate-100 dark:border-slate-800 pb-3">
             <h3 class="font-bold text-slate-900 dark:text-white text-base flex items-center gap-2">
-              <i class="fa-solid fa-user-shield text-sky-600"></i> Two-Deep Availability
+              <i class="fa-solid fa-user-shield text-orange-500"></i> Two-Deep Availability
             </h3>
             <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Route the floating advisor to whichever room has sub or single coverage.</p>
           </div>
@@ -311,7 +320,7 @@
           <div class="space-y-3">
             <label class="text-xs font-semibold text-slate-600 dark:text-slate-400 uppercase tracking-wider">Assign Floating Advisor:</label>
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="setFloatingAdvisor('Room 109')" id="opt-qa" class="py-2.5 px-3 border-2 border-brand-500 bg-brand-50 dark:bg-brand-950 text-brand-800 dark:text-sky-300 rounded-xl text-xs font-bold text-center">
+              <button onclick="setFloatingAdvisor('Room 109')" id="opt-qa" class="py-2.5 px-3 border-2 border-orange-500 bg-orange-50 dark:bg-orange-950 text-orange-800 dark:text-orange-300 rounded-xl text-xs font-bold text-center">
                 Room 109
               </button>
               <button onclick="setFloatingAdvisor('Room 104')" id="opt-qb" class="py-2.5 px-3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-medium text-center">
@@ -457,7 +466,7 @@
               <i class="fa-solid fa-circle-question text-sky-600"></i> How to Update Resources:
             </div>
             <p>
-              Upload documents to Google Drive, set sharing to <em>"Anyone with the link can view"</em>, and update the URL constants in <code>index.html</code>.
+              Upload documents to Google Drive, set sharing to <em>"Anyone with the link can view"</em>, and update the URL in your Google Sheet's <code>Config</code> tab.
             </p>
           </div>
         </div>
@@ -467,29 +476,23 @@
 
   <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-6 text-center text-xs text-slate-500 dark:text-slate-400">
     <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center justify-between gap-3">
-      <div id="footer-org-text">Youth Communication Hub &bull; Automatic Sync with Google Sheets</div>
+      <div id="footer-org-text">Fox Pointe Ward Deacons Quorum &bull; Automatic Sync with Google Sheets</div>
       <div>Reminders dispatched weekly via GroupMe Webhook Automation</div>
     </div>
   </footer>
 
   <script>
     // =========================================================================
-    // CONFIGURATION: PASTE YOUR LINKS HERE
+    // CONFIGURATION
     // =========================================================================
 
-    // 1. Google Photos Shared Album Link
-    const DIRECT_PHOTOS_ALBUM_URL = "https://photos.google.com/share/AF1QipPg38Rm08zKwOynqAX4hRX2C-2dWHpqP_vLZbPL3Nl_EFTb1_R73ytDMLq6ptbdTA?key=US05LTlMSzNOdkdUVGZzVTNENGpRQXBIdDQ0N1dB";
+    // 1. Quorum Crest Logo (upload image to your repo as 'logo.png' or paste URL)
+    const ORG_LOGO_URL = "./logo.png";
 
     // 2. Google Apps Script Web App Deployment URL (ending in /exec)
-    const APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbxGnue06CENJMQW7Jhx6oD6TNB6zEIGuiB2lGa8j9_8s8PjzQHTwNSiLtI-DlkRjz3_/exec";
-
-    // 3. Camp & Resource Links (Replace with your Google Drive / Google Form sharing links)
-    const CAMP_PERMISSION_FORM_URL = "https://www.churchofjesuschrist.org/bc/content/shared/content/english/pdf/callings/young-men/10857_Activity_Permission_and_Medical_Release.pdf";
-    const CAMP_PACKING_LIST_URL = "https://drive.google.com";
-    const ADDITIONAL_RESOURCES_URL = "https://drive.google.com";
-
-    // 4. GroupMe Web / Join Link
-    const GROUPME_DIRECT_URL = "https://web.groupme.com/chats/group/118991106";
+    // ALL OTHER LINKS (Photos, Forms, Packing List, GroupMe, etc.) are pulled
+    // directly from your Google Sheet's 'Config' tab!
+    const APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyU0Z1yCXf8yZoqhCZ37QdEYfBWvfyjhVIotd59_od3oj-OhQCpGNOsx1HoCzMf8EWu/exec";
 
     // =========================================================================
 
@@ -608,6 +611,56 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
       return str;
     }
 
+    function formatActivityTime(rawTime) {
+      if (!rawTime) return "7:00 - 8:15 PM";
+      let s = String(rawTime).trim();
+      if (!s || s === "—" || s.toLowerCase() === "tbd") return s;
+
+      if (s.includes("-") && (s.toLowerCase().includes("pm") || s.toLowerCase().includes("am"))) {
+        return s;
+      }
+
+      let startH = -1;
+      let startM = 0;
+
+      const dMatch = s.match(/(\d{1,2}):(\d{2}):\d{2}/);
+      if (dMatch) {
+        startH = parseInt(dMatch[1], 10);
+        startM = parseInt(dMatch[2], 10);
+      } else {
+        const tMatch = s.match(/(\d{1,2})(?::(\d{2}))?\s*(am|pm)?/i);
+        if (tMatch) {
+          startH = parseInt(tMatch[1], 10);
+          startM = tMatch[2] ? parseInt(tMatch[2], 10) : 0;
+          const mer = tMatch[3] ? tMatch[3].toLowerCase() : "";
+          if (mer === "pm" && startH < 12) startH += 12;
+          if (mer === "am" && startH === 12) startH = 0;
+        }
+      }
+
+      if (startH === -1) return s;
+
+      const totStart = startH * 60 + startM;
+      const totEnd = totStart + 75;
+
+      function fmt12(mTotal) {
+        const h24 = Math.floor(mTotal / 60) % 24;
+        const m = mTotal % 60;
+        const period = h24 >= 12 ? "PM" : "AM";
+        let h12 = h24 % 12;
+        if (h12 === 0) h12 = 12;
+        return { time: `${h12}:${m < 10 ? '0' + m : m}`, period };
+      }
+
+      const st = fmt12(totStart);
+      const en = fmt12(totEnd);
+
+      if (st.period === en.period) {
+        return `${st.time} - ${en.time} ${en.period}`;
+      }
+      return `${st.time} ${st.period} - ${en.time} ${en.period}`;
+    }
+
     function getInitials(name) {
       if (!name) return "??";
       const parts = name.trim().split(/\s+/);
@@ -635,13 +688,13 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
         return `
           <div class="${size} rounded-full overflow-hidden bg-slate-200 dark:bg-slate-800 shrink-0 border border-slate-300 dark:border-slate-700 shadow-xs relative">
             <img src="${formatted}" alt="${name}" referrerpolicy="no-referrer" class="w-full h-full object-cover" 
-                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'w-full h-full bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center font-bold text-xs\\'>${initials}</div>';">
+                 onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\\'w-full h-full bg-gradient-to-br from-orange-500 to-slate-800 text-white flex items-center justify-center font-bold text-xs\\'>${initials}</div>';">
           </div>
         `;
       }
 
       return `
-        <div class="${size} rounded-full bg-gradient-to-br from-brand-600 to-indigo-700 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
+        <div class="${size} rounded-full bg-gradient-to-br from-orange-500 to-slate-800 text-white flex items-center justify-center font-bold text-xs shrink-0 shadow-xs">
           ${initials}
         </div>
       `;
@@ -663,8 +716,26 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
           const yyyy = d.getFullYear();
           const mm = String(d.getMonth() + 1).padStart(2, '0');
           const dd = String(d.getDate()).padStart(2, '0');
-          startIso = `${yyyy}${mm}${dd}T190000`;
-          endIso = `${yyyy}${mm}${dd}T201500`;
+
+          let sH = 19;
+          let sM = 0;
+          const timeStr = formatActivityTime(activity.time);
+          const tMatch = timeStr.match(/(\d{1,2}):(\d{2})\s*(am|pm)?/i);
+          if (tMatch) {
+            sH = parseInt(tMatch[1], 10);
+            sM = parseInt(tMatch[2], 10);
+            if (timeStr.toLowerCase().includes("pm") && sH < 12) sH += 12;
+            if (timeStr.toLowerCase().includes("am") && sH === 12) sH = 0;
+          }
+
+          const totStart = sH * 60 + sM;
+          const totEnd = totStart + 75;
+
+          const eH = Math.floor(totEnd / 60) % 24;
+          const eM = totEnd % 60;
+
+          startIso = `${yyyy}${mm}${dd}T${String(sH).padStart(2, '0')}${String(sM).padStart(2, '0')}00`;
+          endIso = `${yyyy}${mm}${dd}T${String(eH).padStart(2, '0')}${String(eM).padStart(2, '0')}00`;
         }
       } catch (e) {}
 
@@ -675,6 +746,11 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
     async function init(force = false) {
       initThemeMode();
       renderSkeletons();
+
+      const logoEl = document.getElementById('org-crest-logo');
+      if (logoEl && ORG_LOGO_URL) {
+        logoEl.src = ORG_LOGO_URL;
+      }
 
       const syncBadge = document.getElementById('sync-status');
       if (syncBadge) {
@@ -709,8 +785,8 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
     function applyConfig() {
       if (!APP_DATA) return;
       const org = cleanConfigValue(APP_DATA.orgName, "Deacons Quorum");
-      document.getElementById('org-display-title').innerText = `${org} Hub`;
-      document.getElementById('page-title').innerText = `${org} | Online Hub`;
+      document.getElementById('org-display-title').innerHTML = `Fox Pointe <span class="text-orange-400 font-black">${org}</span>`;
+      document.getElementById('page-title').innerText = `Fox Pointe ${org} | Hub 2027`;
 
       const themeType = cleanConfigValue(APP_DATA.themeType, 'Aaronic');
       const themeLabel = document.getElementById('theme-btn-label');
@@ -760,7 +836,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
         if (s.resource && s.resource.startsWith("http")) {
           linkBtn = `
             <a href="${s.resource}" target="_blank" rel="noopener noreferrer" 
-               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-sky-50 dark:bg-sky-950 text-sky-700 dark:text-sky-300 hover:bg-sky-100 dark:hover:bg-sky-900 border border-sky-200 dark:border-sky-800 text-xs font-bold transition">
+               class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 dark:bg-orange-950 text-orange-700 dark:text-orange-300 hover:bg-orange-100 dark:hover:bg-orange-900 border border-orange-200 dark:border-orange-800 text-xs font-bold transition">
               <i class="fa-solid fa-arrow-up-right-from-square"></i> Open FTSOY Material
             </a>
           `;
@@ -781,12 +857,12 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
             ${!isConf ? `
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 text-xs border-t border-slate-100 dark:border-slate-800">
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                  <div class="font-bold text-sky-700 dark:text-sky-300">Group A (${roomA})</div>
+                  <div class="font-bold text-orange-700 dark:text-orange-400">Group A (${roomA})</div>
                   <div class="mt-1">Youth: <strong>${s.qaYouth}</strong> (5-10m)</div>
                   <div>Advisor: <strong>${s.qaLeader}</strong></div>
                 </div>
                 <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800">
-                  <div class="font-bold text-indigo-700 dark:text-indigo-300">Group B (${roomB})</div>
+                  <div class="font-bold text-slate-700 dark:text-slate-300">Group B (${roomB})</div>
                   <div class="mt-1">Youth: <strong>${s.qbYouth}</strong> (5-10m)</div>
                   <div>Advisor: <strong>${s.qbLeader}</strong></div>
                 </div>
@@ -821,6 +897,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
           cardBg = "bg-slate-100/80 dark:bg-slate-900/60 border-slate-300 dark:border-slate-700";
         }
 
+        const displayTime = formatActivityTime(a.time);
         const calUrl = generateCalendarUrl(a);
 
         let rsvpBtn = "";
@@ -850,7 +927,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
             <div>
               <h3 class="text-base font-bold text-slate-900 dark:text-white">${a.title}</h3>
               <div class="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-slate-500 dark:text-slate-400 mt-1">
-                <span><i class="fa-regular fa-clock mr-1 text-sky-500"></i> ${a.time}</span>
+                <span><i class="fa-regular fa-clock mr-1 text-orange-500"></i> ${displayTime}</span>
                 <span><i class="fa-solid fa-location-dot mr-1 text-rose-500"></i> ${a.location}</span>
               </div>
             </div>
@@ -864,7 +941,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
             <div class="flex items-center justify-between pt-2 border-t border-slate-100 dark:border-slate-800">
               <a href="${calUrl}" target="_blank" rel="noopener noreferrer" 
                  class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs flex items-center gap-1.5 transition">
-                <i class="fa-solid fa-calendar-plus text-sky-600"></i> Add to Cal
+                <i class="fa-solid fa-calendar-plus text-orange-500"></i> Add to Cal
               </a>
               ${rsvpBtn}
             </div>
@@ -886,7 +963,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
               ${renderAvatar(l.photo, l.name)}
               <div class="flex-grow min-w-0">
                 <div class="font-bold text-slate-900 dark:text-white truncate">${l.name}</div>
-                <div class="text-[11px] text-sky-700 dark:text-sky-400 font-semibold truncate">${l.role} &bull; ${l.quorum}</div>
+                <div class="text-[11px] text-orange-700 dark:text-orange-400 font-semibold truncate">${l.role} &bull; ${l.quorum}</div>
                 ${clean ? `
                   <div class="flex items-center gap-2 mt-1">
                     <a href="tel:${clean}" class="px-2 py-0.5 rounded bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-bold text-[10px] hover:bg-sky-200">Call</a>
@@ -926,7 +1003,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
             <div class="min-w-0">
               <div class="font-bold text-slate-800 dark:text-slate-100 truncate flex items-center gap-1.5">
                 ${y.name}
-                ${isPres ? `<span class="px-1.5 py-0.2 rounded text-[9px] bg-sky-100 dark:bg-sky-950 text-sky-700 dark:text-sky-300 font-bold">${y.calling}</span>` : ''}
+                ${isPres ? `<span class="px-1.5 py-0.2 rounded text-[9px] bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 font-bold">${y.calling}</span>` : ''}
               </div>
               <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Parents: ${y.parents || '—'}</div>
             </div>
@@ -956,7 +1033,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
       if (nextSunday) {
         items.push(`
           <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
-            <span class="font-bold text-sky-600 dark:text-sky-400">[Automated Thursday 9AM Alert]</span>
+            <span class="font-bold text-orange-600 dark:text-orange-400">[Automated Thursday 9AM Alert]</span>
             <div class="mt-1 text-slate-700 dark:text-slate-300">
               Sunday Lesson (${nextSunday.date}): <strong>${nextSunday.topic}</strong> &bull; Group A: ${nextSunday.qaYouth} / Group B: ${nextSunday.qbYouth}
             </div>
@@ -968,7 +1045,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
           <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700">
             <span class="font-bold text-emerald-600 dark:text-emerald-400">[Automated Monday 2PM Alert]</span>
             <div class="mt-1 text-slate-700 dark:text-slate-300">
-              Tuesday Activity (${nextTuesday.date}): <strong>${nextTuesday.title}</strong> &bull; ${nextTuesday.time} @ ${nextTuesday.location}
+              Tuesday Activity (${nextTuesday.date}): <strong>${nextTuesday.title}</strong> &bull; ${formatActivityTime(nextTuesday.time)} @ ${nextTuesday.location}
             </div>
           </div>
         `);
@@ -983,7 +1060,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
         const btn = document.getElementById(`tab-${t}`);
         if (t === tabId) {
           view.classList.remove('hidden');
-          btn.className = "px-4 py-3 font-semibold border-b-2 border-sky-400 text-sky-300 flex items-center gap-2 whitespace-nowrap";
+          btn.className = "px-4 py-3 font-semibold border-b-2 border-orange-400 text-orange-300 flex items-center gap-2 whitespace-nowrap";
         } else {
           view.classList.add('hidden');
           btn.className = "px-4 py-3 font-medium border-b-2 border-transparent text-slate-300 hover:text-white flex items-center gap-2 whitespace-nowrap";
@@ -993,9 +1070,9 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
 
     function toggleQuorum(q) {
       CURRENT_QUORUM = q;
-      document.getElementById('btn-qa').className = q === 'A' ? "px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-sky-700 dark:text-sky-300 font-bold" : "px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900";
-      document.getElementById('btn-qb').className = q === 'B' ? "px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-sky-700 dark:text-sky-300 font-bold" : "px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900";
-      document.getElementById('btn-all').className = q === 'ALL' ? "px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-sky-700 dark:text-sky-300 font-bold" : "px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900";
+      document.getElementById('btn-qa').className = q === 'A' ? "px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-orange-700 dark:text-orange-300 font-bold" : "px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900";
+      document.getElementById('btn-qb').className = q === 'B' ? "px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-slate-800 dark:text-slate-100 font-bold" : "px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900";
+      document.getElementById('btn-all').className = q === 'ALL' ? "px-3.5 py-1.5 rounded-lg bg-white dark:bg-slate-700 shadow-sm text-brand-700 dark:text-sky-300 font-bold" : "px-3.5 py-1.5 rounded-lg text-slate-600 dark:text-slate-300 hover:text-slate-900";
     }
 
     function setFloatingAdvisor(room) {
@@ -1007,33 +1084,42 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
       if (optQa && optQb) {
         const roomA = cleanConfigValue(APP_DATA ? APP_DATA.quorumARoom : 'Room 109');
         if (cleanRoom === roomA) {
-          optQa.className = "py-2.5 px-3 border-2 border-brand-500 bg-brand-50 dark:bg-brand-950 text-brand-800 dark:text-sky-300 rounded-xl text-xs font-bold text-center";
+          optQa.className = "py-2.5 px-3 border-2 border-orange-500 bg-orange-50 dark:bg-orange-950 text-orange-800 dark:text-orange-300 rounded-xl text-xs font-bold text-center";
           optQb.className = "py-2.5 px-3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-medium text-center";
         } else {
-          optQb.className = "py-2.5 px-3 border-2 border-brand-500 bg-brand-50 dark:bg-brand-950 text-brand-800 dark:text-sky-300 rounded-xl text-xs font-bold text-center";
+          optQb.className = "py-2.5 px-3 border-2 border-orange-500 bg-orange-50 dark:bg-orange-950 text-orange-800 dark:text-orange-300 rounded-xl text-xs font-bold text-center";
           optQa.className = "py-2.5 px-3 border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 rounded-xl text-xs font-medium text-center";
         }
       }
     }
 
     function openPhotos() {
-      const url = (APP_DATA && APP_DATA.photosUrl) || DIRECT_PHOTOS_ALBUM_URL;
+      const url = (APP_DATA && APP_DATA.photosUrl) || "https://photos.google.com";
       window.open(url, '_blank');
     }
 
     function openGroupMe() {
-      window.open(GROUPME_DIRECT_URL, '_blank');
+      const url = (APP_DATA && APP_DATA.groupmeJoinUrl) || "https://web.groupme.com";
+      window.open(url, '_blank');
     }
 
     function openGroupMeJoin() {
-      const url = (APP_DATA && APP_DATA.groupmeJoinUrl) || GROUPME_DIRECT_URL;
+      const url = (APP_DATA && APP_DATA.groupmeJoinUrl) || "https://web.groupme.com";
       window.open(url, '_blank');
     }
 
     function openResource(type) {
-      if (type === 'permission') window.open(CAMP_PERMISSION_FORM_URL, '_blank');
-      else if (type === 'packing') window.open(CAMP_PACKING_LIST_URL, '_blank');
-      else if (type === 'additional') window.open(ADDITIONAL_RESOURCES_URL, '_blank');
+      if (!APP_DATA) {
+        window.open('https://drive.google.com', '_blank');
+        return;
+      }
+      if (type === 'permission') {
+        window.open(APP_DATA.campPermissionUrl || 'https://www.churchofjesuschrist.org/bc/content/shared/content/english/pdf/callings/young-men/10857_Activity_Permission_and_Medical_Release.pdf', '_blank');
+      } else if (type === 'packing') {
+        window.open(APP_DATA.campPackingUrl || 'https://drive.google.com', '_blank');
+      } else if (type === 'additional') {
+        window.open(APP_DATA.additionalResourcesUrl || 'https://drive.google.com', '_blank');
+      }
     }
 
     function loadFallbackData() {
@@ -1043,6 +1129,11 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
         quorumARoom: "Room 109",
         quorumBRoom: "Room 104",
         floatingAdvisorAssignment: "Room 104",
+        photosUrl: "https://photos.google.com",
+        groupmeJoinUrl: "https://web.groupme.com",
+        campPermissionUrl: "https://www.churchofjesuschrist.org/bc/content/shared/content/english/pdf/callings/young-men/10857_Activity_Permission_and_Medical_Release.pdf",
+        campPackingUrl: "https://drive.google.com",
+        additionalResourcesUrl: "https://drive.google.com",
         sundays: [
           { date: "Jan 10, 2027", type: "Regular", topic: "Covenants & Ordinances", qaYouth: "Logan M.", qaLeader: "Brother Jones", qbYouth: "Liam N.", qbLeader: "Brother Clark", resource: "https://www.churchofjesuschrist.org/study/ftsoy/2027/01?lang=eng" },
           { date: "Jan 17, 2027", type: "Regular", topic: "Living Prophets", qaYouth: "Jacob T.", qaLeader: "Brother Smith", qbYouth: "Noah H.", qbLeader: "Brother White", resource: "https://www.churchofjesuschrist.org/study/ftsoy/2027/01?lang=eng" }
@@ -1063,7 +1154,6 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
       renderRosters();
     }
 
-    // Register Service Worker for PWA
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('sw.js').catch(err => console.log('SW registration failed:', err));
