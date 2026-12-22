@@ -77,7 +77,7 @@
       <div class="flex items-center space-x-3.5">
         <!-- QUORUM EMBLEM LOGO -->
         <div class="relative w-12 h-12 rounded-xl overflow-hidden bg-slate-900 border-2 border-orange-500/40 shadow-md shadow-orange-950/40 flex items-center justify-center shrink-0">
-          <img id="org-crest-logo" src="./logo.png" alt="Fox Pointe Deacons Quorum 2027 Crest" class="w-full h-full object-contain"
+          <img id="org-crest-logo" src="./logo.png" alt="Crest Logo" class="w-full h-full object-contain"
                onerror="this.onerror=null; this.parentElement.innerHTML='<div class=\'w-full h-full bg-slate-900 text-orange-400 flex items-center justify-center font-bold text-xl\'><i class=\'fa-solid fa-shield-halved\'></i></div>';">
         </div>
         <div>
@@ -158,6 +158,25 @@
       </div>
     </section>
 
+    <!-- MONTHLY GOAL / FTSOY CHALLENGE CARD -->
+    <section id="monthly-goal-card" class="hidden bg-gradient-to-r from-orange-500/10 via-amber-500/10 to-orange-500/10 dark:from-orange-950/30 dark:to-slate-900 border border-orange-400/30 rounded-2xl p-4 shadow-sm">
+      <div class="flex items-start justify-between gap-3">
+        <div class="flex items-start gap-3">
+          <div class="w-10 h-10 rounded-xl bg-orange-500 text-white flex items-center justify-center font-bold text-lg shrink-0 shadow-xs">
+            <i class="fa-solid fa-bullseye"></i>
+          </div>
+          <div>
+            <div class="text-[11px] font-bold text-orange-700 dark:text-orange-400 uppercase tracking-wider">Quorum Monthly Goal & Challenge</div>
+            <h3 id="goal-title-text" class="text-base font-extrabold text-slate-900 dark:text-white mt-0.5">Focus of the Month</h3>
+            <p id="goal-desc-text" class="text-xs text-slate-600 dark:text-slate-300 mt-1 leading-relaxed"></p>
+          </div>
+        </div>
+        <button onclick="toggleGoalCard()" class="text-xs text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+          <i id="goal-collapse-icon" class="fa-solid fa-chevron-up"></i>
+        </button>
+      </div>
+    </section>
+
     <!-- TAB 1: SUNDAY LESSONS -->
     <section id="view-sunday" class="space-y-6">
       <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-4">
@@ -184,7 +203,17 @@
         </div>
       </div>
 
+      <!-- UPCOMING SUNDAYS -->
       <div id="sunday-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- COLLAPSIBLE PAST SUNDAYS ACCORDION -->
+      <div id="past-sundays-section" class="hidden pt-4 border-t border-slate-200 dark:border-slate-800">
+        <button onclick="togglePastSundays()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center justify-between transition">
+          <span><i class="fa-solid fa-clock-rotate-left mr-1.5 text-slate-400"></i> <span id="past-sundays-count">0</span> Earlier Completed Lessons</span>
+          <i id="past-sundays-icon" class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div id="past-sundays-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 hidden opacity-75"></div>
+      </div>
     </section>
 
     <!-- TAB 2: TUESDAY ACTIVITIES -->
@@ -213,7 +242,17 @@
         </div>
       </div>
 
+      <!-- UPCOMING TUESDAYS -->
       <div id="tuesday-cards-container" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+      <!-- COLLAPSIBLE PAST TUESDAYS ACCORDION -->
+      <div id="past-tuesdays-section" class="hidden pt-4 border-t border-slate-200 dark:border-slate-800">
+        <button onclick="togglePastTuesdays()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-xs font-bold text-slate-600 dark:text-slate-300 flex items-center justify-between transition">
+          <span><i class="fa-solid fa-clock-rotate-left mr-1.5 text-slate-400"></i> <span id="past-tuesdays-count">0</span> Earlier Activities</span>
+          <i id="past-tuesdays-icon" class="fa-solid fa-chevron-down"></i>
+        </button>
+        <div id="past-tuesdays-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4 hidden opacity-75"></div>
+      </div>
     </section>
 
     <!-- TAB 3: ROSTERS & DIRECTORY -->
@@ -221,7 +260,7 @@
       <div class="bg-white dark:bg-slate-900 p-4 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 class="text-lg font-bold text-slate-900 dark:text-white">Members & Leadership Directory</h2>
-          <p class="text-sm text-slate-500 dark:text-slate-400">Includes member profile photos, presidency callings, and 1-click contact actions.</p>
+          <p class="text-sm text-slate-500 dark:text-slate-400">Includes member profile photos, birthdays, presidency callings, and 1-click contact actions.</p>
         </div>
         <div class="flex items-center gap-2">
           <!-- INSTANT ROSTER SEARCH -->
@@ -510,12 +549,9 @@
     // CONFIGURATION
     // =========================================================================
 
-    // 1. Quorum Crest Logo (upload image to your repo as 'logo.png' or paste URL)
-    const ORG_LOGO_URL = "./logo.png";
-
-    // 2. Google Apps Script Web App Deployment URL (ending in /exec)
-    // ALL OTHER LINKS (Photos, Forms, Packing List, GroupMe, etc.) are pulled
-    // directly from your Google Sheet's 'Config' tab!
+    // Deployed Google Apps Script Web App URL (ending in /exec)
+    // ALL OTHER BRANDING & LINKS (Ward Name, Logo, Goal, Photos, Forms, GroupMe)
+    // are pulled directly from your Google Sheet's 'Config' tab!
     const APPS_SCRIPT_WEBAPP_URL = "https://script.google.com/macros/s/AKfycbyU0Z1yCXf8yZoqhCZ37QdEYfBWvfyjhVIotd59_od3oj-OhQCpGNOsx1HoCzMf8EWu/exec";
 
     // =========================================================================
@@ -588,6 +624,33 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
 
     function closeThemeModal() {
       document.getElementById('theme-modal').classList.add('hidden');
+    }
+
+    function toggleGoalCard() {
+      const desc = document.getElementById('goal-desc-text');
+      const icon = document.getElementById('goal-collapse-icon');
+      if (desc && icon) {
+        desc.classList.toggle('hidden');
+        icon.className = desc.classList.contains('hidden') ? "fa-solid fa-chevron-down" : "fa-solid fa-chevron-up";
+      }
+    }
+
+    function togglePastSundays() {
+      const box = document.getElementById('past-sundays-container');
+      const icon = document.getElementById('past-sundays-icon');
+      if (box && icon) {
+        box.classList.toggle('hidden');
+        icon.className = box.classList.contains('hidden') ? "fa-solid fa-chevron-down" : "fa-solid fa-chevron-up";
+      }
+    }
+
+    function togglePastTuesdays() {
+      const box = document.getElementById('past-tuesdays-container');
+      const icon = document.getElementById('past-tuesdays-icon');
+      if (box && icon) {
+        box.classList.toggle('hidden');
+        icon.className = box.classList.contains('hidden') ? "fa-solid fa-chevron-down" : "fa-solid fa-chevron-up";
+      }
     }
 
     function renderSkeletons() {
@@ -724,6 +787,53 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
       `;
     }
 
+    function checkBirthdayStatus(bdayStr) {
+      if (!bdayStr) return null;
+      try {
+        const now = new Date();
+        const curMonth = now.getMonth();
+        const curDay = now.getDate();
+
+        const parts = bdayStr.trim().split(/[\s,/-]+/);
+        if (parts.length < 2) return null;
+
+        const months = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+        let bMonth = -1;
+        let bDay = -1;
+
+        if (isNaN(parts[0])) {
+          bMonth = months.findIndex(m => parts[0].toLowerCase().startsWith(m));
+          bDay = parseInt(parts[1], 10);
+        } else {
+          bMonth = parseInt(parts[0], 10) - 1;
+          bDay = parseInt(parts[1], 10);
+        }
+
+        if (bMonth === -1 || isNaN(bDay)) return null;
+
+        if (bMonth === curMonth) {
+          if (Math.abs(bDay - curDay) <= 3) {
+            return "week";
+          }
+          return "month";
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function isPastDate(dateStr) {
+      if (!dateStr) return false;
+      try {
+        const d = new Date(dateStr);
+        if (isNaN(d.getTime())) return false;
+        const now = new Date();
+        now.setHours(0, 0, 0, 0);
+        return d < now;
+      } catch (e) {
+        return false;
+      }
+    }
+
     function generateCalendarUrl(activity) {
       const title = encodeURIComponent(activity.title || "Youth Activity");
       const details = encodeURIComponent(
@@ -772,11 +882,6 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
       loadAgendaNotes();
       renderSkeletons();
 
-      const logoEl = document.getElementById('org-crest-logo');
-      if (logoEl && ORG_LOGO_URL) {
-        logoEl.src = ORG_LOGO_URL;
-      }
-
       const syncBadge = document.getElementById('sync-status');
       if (syncBadge) {
         syncBadge.innerHTML = '<i class="fa-solid fa-arrows-rotate animate-spin"></i> Syncing...';
@@ -788,6 +893,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
         APP_DATA = await res.json();
 
         applyConfig();
+        renderMonthlyGoal();
         renderNextUpBanner();
         renderSundaySchedule();
         renderTuesdayActivities();
@@ -808,11 +914,30 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
       }
     }
 
+    function renderMonthlyGoal() {
+      const card = document.getElementById('monthly-goal-card');
+      if (!card || !APP_DATA) return;
+
+      const title = cleanConfigValue(APP_DATA.goalTitle, "");
+      const desc = cleanConfigValue(APP_DATA.goalDesc, "");
+
+      if (title) {
+        document.getElementById('goal-title-text').innerText = title;
+        document.getElementById('goal-desc-text').innerText = desc || "Participate with your quorum or class!";
+        card.classList.remove('hidden');
+      } else {
+        card.classList.add('hidden');
+      }
+    }
+
     function renderNextUpBanner() {
       const banner = document.getElementById('next-up-banner');
       if (!banner || !APP_DATA || !APP_DATA.tuesdays || !APP_DATA.tuesdays.length) return;
 
-      const nextEvent = APP_DATA.tuesdays[0];
+      // Find the next upcoming activity that isn't already past
+      const upcoming = APP_DATA.tuesdays.filter(a => !isPastDate(a.date));
+      const nextEvent = upcoming.length ? upcoming[0] : APP_DATA.tuesdays[0];
+
       document.getElementById('next-up-title').innerText = nextEvent.title;
 
       const displayTime = formatActivityTime(nextEvent.time);
@@ -840,9 +965,16 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
 
     function applyConfig() {
       if (!APP_DATA) return;
+      const ward = cleanConfigValue(APP_DATA.wardName, "Fox Pointe Ward");
       const org = cleanConfigValue(APP_DATA.orgName, "Deacons Quorum");
-      document.getElementById('org-display-title').innerHTML = `Fox Pointe <span class="text-orange-400 font-black">${org}</span>`;
-      document.getElementById('page-title').innerText = `Fox Pointe ${org} | Hub 2027`;
+
+      document.getElementById('org-display-title').innerHTML = `${ward} <span class="text-orange-400 font-black">${org}</span>`;
+      document.getElementById('page-title').innerText = `${ward} ${org} | Hub 2027`;
+      document.getElementById('footer-org-text').innerText = `${ward} ${org} • Automatic Sync with Google Sheets`;
+
+      const logoUrl = cleanConfigValue(APP_DATA.logoUrl, "./logo.png");
+      const logoEl = document.getElementById('org-crest-logo');
+      if (logoEl && logoUrl) logoEl.src = logoUrl;
 
       const themeType = cleanConfigValue(APP_DATA.themeType, 'Aaronic');
       const themeLabel = document.getElementById('theme-btn-label');
@@ -867,12 +999,17 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
 
     function renderSundaySchedule() {
       const container = document.getElementById('sunday-cards-container');
+      const pastContainer = document.getElementById('past-sundays-container');
+      const pastSection = document.getElementById('past-sundays-section');
       if (!container || !APP_DATA || !APP_DATA.sundays) return;
 
       const roomA = cleanConfigValue(APP_DATA.quorumARoom, 'Room 109');
       const roomB = cleanConfigValue(APP_DATA.quorumBRoom, 'Room 104');
 
-      container.innerHTML = APP_DATA.sundays.map(s => {
+      let upcomingHtml = [];
+      let pastHtml = [];
+
+      APP_DATA.sundays.forEach(s => {
         const type = (s.type || "Regular").toLowerCase();
         const isConf = type.includes("conference");
         const is5th = type.includes("5th");
@@ -898,7 +1035,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
           `;
         }
 
-        return `
+        const cardMarkup = `
           <div class="${cardBg} p-5 rounded-2xl border shadow-sm space-y-4">
             <div class="flex justify-between items-center">
               <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">${s.date}</span>
@@ -928,14 +1065,33 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
             ${linkBtn ? `<div class="pt-1">${linkBtn}</div>` : ''}
           </div>
         `;
-      }).join('');
+
+        if (isPastDate(s.date)) {
+          pastHtml.push(cardMarkup);
+        } else {
+          upcomingHtml.push(cardMarkup);
+        }
+      });
+
+      container.innerHTML = upcomingHtml.length ? upcomingHtml.join('') : '<div class="col-span-2 text-center py-6 text-slate-400 text-sm">No upcoming Sunday lessons listed.</div>';
+
+      if (pastHtml.length && pastSection && pastContainer) {
+        document.getElementById('past-sundays-count').innerText = pastHtml.length;
+        pastContainer.innerHTML = pastHtml.join('');
+        pastSection.classList.remove('hidden');
+      }
     }
 
     function renderTuesdayActivities() {
       const container = document.getElementById('tuesday-cards-container');
+      const pastContainer = document.getElementById('past-tuesdays-container');
+      const pastSection = document.getElementById('past-tuesdays-section');
       if (!container || !APP_DATA || !APP_DATA.tuesdays) return;
 
-      container.innerHTML = APP_DATA.tuesdays.map(a => {
+      let upcomingHtml = [];
+      let pastHtml = [];
+
+      APP_DATA.tuesdays.forEach(a => {
         const cat = (a.category || "").toLowerCase();
         let badgeStyle = "bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-800";
         let cardBg = "bg-white dark:bg-slate-900 border-slate-200 dark:border-slate-800";
@@ -973,7 +1129,7 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
           `;
         }
 
-        return `
+        const cardMarkup = `
           <div class="${cardBg} p-5 rounded-2xl border shadow-sm space-y-4">
             <div class="flex justify-between items-center">
               <span class="text-xs font-bold text-slate-500 dark:text-slate-400 uppercase tracking-wider">${a.date}</span>
@@ -1003,7 +1159,21 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
             </div>
           </div>
         `;
-      }).join('');
+
+        if (isPastDate(a.date)) {
+          pastHtml.push(cardMarkup);
+        } else {
+          upcomingHtml.push(cardMarkup);
+        }
+      });
+
+      container.innerHTML = upcomingHtml.length ? upcomingHtml.join('') : '<div class="col-span-2 text-center py-6 text-slate-400 text-sm">No upcoming activities listed.</div>';
+
+      if (pastHtml.length && pastSection && pastContainer) {
+        document.getElementById('past-tuesdays-count').innerText = pastHtml.length;
+        pastContainer.innerHTML = pastHtml.join('');
+        pastSection.classList.remove('hidden');
+      }
     }
 
     function renderRosters(filterText = "") {
@@ -1063,6 +1233,15 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
     function renderYouthCard(y) {
       const clean = cleanPhone(y.phone);
       const isPres = y.calling && y.calling !== 'Member';
+      const bdayStatus = checkBirthdayStatus(y.birthday);
+
+      let bdayBadge = "";
+      if (bdayStatus === "week") {
+        bdayBadge = `<span class="px-1.5 py-0.2 rounded text-[9px] bg-rose-100 dark:bg-rose-950 text-rose-700 dark:text-rose-300 font-black animate-pulse">🎉 Birthday This Week!</span>`;
+      } else if (bdayStatus === "month") {
+        bdayBadge = `<span class="px-1.5 py-0.2 rounded text-[9px] bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold">🎂 Birthday This Month</span>`;
+      }
+
       return `
         <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5 min-w-0">
@@ -1071,8 +1250,11 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
               <div class="font-bold text-slate-800 dark:text-slate-100 truncate flex items-center gap-1.5">
                 ${y.name}
                 ${isPres ? `<span class="px-1.5 py-0.2 rounded text-[9px] bg-orange-100 dark:bg-orange-950 text-orange-700 dark:text-orange-300 font-bold">${y.calling}</span>` : ''}
+                ${bdayBadge}
               </div>
-              <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">Parents: ${y.parents || '—'}</div>
+              <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate">
+                Parents: ${y.parents || '—'} ${y.birthday ? `&bull; Bday: ${y.birthday}` : ''}
+              </div>
             </div>
           </div>
           ${clean ? `
@@ -1217,8 +1399,12 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
 
     function loadFallbackData() {
       APP_DATA = {
+        wardName: "Fox Pointe Ward",
         orgName: "Deacons Quorum",
         themeType: "Aaronic",
+        logoUrl: "./logo.png",
+        goalTitle: "January Goal: 100% Temple Recommend Readiness",
+        goalDesc: "Schedule your annual interview with the Bishopric and prepare for our Jan 19 Temple Trip!",
         quorumARoom: "Room 109",
         quorumBRoom: "Room 104",
         floatingAdvisorAssignment: "Room 104",
@@ -1238,10 +1424,11 @@ As I strive to qualify for exaltation, I cherish the gift of repentance and seek
           { name: "Brother Smith", role: "Lead Advisor", quorum: "Group A", phone: "555-0201", photo: "" }
         ],
         youthRoster: [
-          { name: "Ethan C.", calling: "President", quorum: "Quorum A", parents: "Mark & Sarah", phone: "555-0101", photo: "" }
+          { name: "Ethan C.", calling: "President", quorum: "Quorum A", parents: "Mark & Sarah", phone: "555-0101", birthday: "Jan 14", photo: "" }
         ]
       };
       applyConfig();
+      renderMonthlyGoal();
       renderNextUpBanner();
       renderSundaySchedule();
       renderTuesdayActivities();
